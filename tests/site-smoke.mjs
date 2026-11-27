@@ -1,224 +1,179 @@
-/** Browser smoke test for the dependency-free, directly openable static site. */
+/** Browser smoke test for the single-page dark edition: it loads, its parts work, nothing overflows a phone. */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const profile = await mkdtemp(join(tmpdir(), 'sbrs-smoke-'));
-const port = 9242;
+const port = 9243;
 const browser = spawn(chrome, [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
   `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
   pathToFileURL(resolve('index.html')).href,
 ], { windowsHide: true, stdio: 'ignore' });
 let socket;
+const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 try {
   let tab;
-  for (let attempt = 0; attempt < 80; attempt++) {
-    try {
-      const tabs = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-      tab = tabs.find(item => item.type === 'page' && item.url.includes('index.html'));
-      if (tab) break;
-    } catch {}
-    await new Promise(done => setTimeout(done, 100));
+  for (let attempt = 0; attempt < 80 && !tab; attempt++) {
+    try { tab = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page' && t.url.includes('index.html')); } catch {}
+    if (!tab) await sleep(100);
   }
   assert.ok(tab, 'Chromium opened the local page');
-
   socket = new WebSocket(tab.webSocketDebuggerUrl);
-  await new Promise((done, fail) => {
-    socket.addEventListener('open', done, { once: true });
-    socket.addEventListener('error', fail, { once: true });
-  });
-  const pending = new Map();
-  const errors = [];
-  let requestId = 0;
+  await new Promise((done, fail) => { socket.addEventListener('open', done, { once: true }); socket.addEventListener('error', fail, { once: true }); });
+  const pending = new Map(); const errors = []; let requestId = 0;
   socket.addEventListener('message', event => {
-    const message = JSON.parse(event.data);
-    if (message.id && pending.has(message.id)) {
-      const { done, fail } = pending.get(message.id);
-      pending.delete(message.id);
-      message.error ? fail(Error(message.error.message)) : done(message.result);
-    }
-    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
-    if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
-      errors.push(message.params.args.map(arg => arg.value || arg.description).join(' '));
-    }
+    const m = JSON.parse(event.data);
+    if (m.id && pending.has(m.id)) { const { done, fail } = pending.get(m.id); pending.delete(m.id); m.error ? fail(Error(m.error.message)) : done(m.result); }
+    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.text);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value || a.description).join(' '));
   });
-  const command = (method, params = {}) => new Promise((done, fail) => {
-    const id = ++requestId;
-    pending.set(id, { done, fail });
-    socket.send(JSON.stringify({ id, method, params }));
-  });
+  const command = (method, params = {}) => new Promise((done, fail) => { const id = ++requestId; pending.set(id, { done, fail }); socket.send(JSON.stringify({ id, method, params })); });
   const evaluate = async expression => {
-    const response = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-    if (response.exceptionDetails) throw Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
-    return response.result.value;
+    const r = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
   };
   await command('Runtime.enable');
-  await command('Page.enable');
-  await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
-  for (let attempt = 0; attempt < 80; attempt++) {
-    if (await evaluate("document.readyState === 'complete' && !!document.querySelector('#spkGrid')")) break;
-    await new Promise(done => setTimeout(done, 100));
-  }
+  await command('Page.reload');
+  await sleep(2000);
 
-  const structure = await evaluate(`(() => ({
-    styles: document.querySelectorAll('link[href^="styles/"]').length,
-    scripts: document.querySelectorAll('script[src^="scripts/"]').length,
-    speakers: document.querySelectorAll('#spkGrid .spk').length,
+  const parts = await evaluate(`({
+    styles: document.querySelectorAll('link[rel=stylesheet]').length,
+    scripts: document.querySelectorAll('script[src]').length,
+    sections: [...document.querySelectorAll('main > section')].map(s => s.className.split(' ')[0]),
+    works: document.querySelectorAll('.work').length,
+    tracks: document.querySelectorAll('.track-list li').length,
+    objectives: document.querySelectorAll('.obj li').length,
+    roles: document.querySelectorAll('.roles li').length,
+    dates: document.querySelectorAll('.tl-item').length,
+    tables: document.querySelectorAll('.tbl').length,
+    tiers: document.querySelectorAll('.spo').length,
     members: document.querySelectorAll('.committee-list li').length,
-    peopleGrid: getComputedStyle(document.querySelector('#spkGrid')).display,
-    globeReady: document.querySelector('.hero-stage').classList.contains('gl-on')
-  }))()`);
-  assert.equal(structure.styles, 7, 'seven named stylesheets load');
-  assert.equal(structure.scripts, 13, 'thirteen named behavior and data scripts load');
-  assert.equal(structure.speakers, 12);
-  assert.equal(structure.members, 10);
-  assert.equal(structure.peopleGrid, 'grid', 'feature CSS applies');
-  assert.equal(structure.globeReady, true);
+    lede: document.querySelector('.about-lede').textContent.slice(0, 60),
+    theme: document.getElementById('statement').getAttribute('aria-label') || document.getElementById('statement').textContent,
+    lenis: typeof window.Lenis,
+    ready: document.documentElement.classList.contains('ready'),
+    speakers: document.querySelectorAll('.sp').length,
+    opens: document.querySelectorAll('[data-open]').length,
+    body: getComputedStyle(document.body).fontFamily
+  })`);
+  assert.equal(parts.styles, 1, 'one stylesheet');
+  assert.equal(parts.scripts, 6, 'lenis, config, countries, forms, the cell field and the page script');
+  assert.deepEqual(parts.sections, ['hero', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'venue', 'stay', 'committee']);
+  // the professor's content, as on the main site
+  assert.equal(parts.lede, 'The Sustainable Biomanufacturers & Research Society (SBRS) i', 'the introduction is the given text');
+  assert.equal(parts.theme, 'Advanced Materials Meet Intelligent Design and Sustainable Healthcare Innovation');
+  assert.equal(parts.objectives, 5); assert.equal(parts.roles, 12); assert.equal(parts.dates, 7);
+  assert.equal(parts.tables, 2); assert.equal(parts.tiers, 4); assert.equal(parts.members, 10);
 
-  await evaluate('document.fonts.ready');
-  const typography = await evaluate(`(() => ({
-    body: getComputedStyle(document.body).fontFamily,
-    display: getComputedStyle(document.querySelector('.hero-mark')).fontFamily,
-    loaded: [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family)
-  }))()`);
-  assert.match(typography.body, /Archivo/, 'body uses Archivo');
-  assert.match(typography.display, /Archivo/, 'headings use the same Archivo family as the body');
-  assert.ok(typography.loaded.includes('Archivo'), 'self-hosted font loads');
-  const images = await evaluate(`Promise.all([...document.images].map(image => {
-    image.loading = 'eager';
-    return image.decode().then(() => null, () => image.currentSrc || image.src);
-  })).then(results => results.filter(Boolean))`);
-  assert.deepEqual(images, [], 'every image loads');
-  assert.equal(await evaluate("document.querySelectorAll('#committee .spk-fig img').length"), 6, 'all six organizers have portraits');
-  if (process.env.SBRS_CAPTURE) {
-    const shot = await command('Page.captureScreenshot', { format: 'png' });
-    await writeFile(`${process.env.SBRS_CAPTURE}-desktop.png`, Buffer.from(shot.data, 'base64'));
-  }
+  // the mark: a dragged piece follows the pointer, and springs home once let go
+  const pc = await evaluate(`(() => { const r = document.querySelector('.mark .p4').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await command('Input.dispatchMouseEvent', { type: 'mousePressed', x: pc[0], y: pc[1], button: 'left', clickCount: 1 });
+  for (let k = 1; k <= 6; k++) await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pc[0] - k * 20, y: pc[1] + k * 15, button: 'left' });
+  const dragged = await evaluate(`document.querySelector('.mark .p4').style.transform`);
+  await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pc[0] - 120, y: pc[1] + 90, button: 'left', clickCount: 1 });
+  await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+  await sleep(3500);
+  const home = await evaluate(`document.querySelector('.mark .p4').style.transform`);
+  assert.match(dragged, /translate\(-\d/, 'a dragged piece follows the pointer');
+  assert.match(home, /translate\(-?0(\.0+)?px,\s*-?0(\.0+)?px\) rotate\(-?0(\.0+)?deg\)/, 'and springs home');
+  assert.equal(parts.works, 4); assert.equal(parts.tracks, 8); assert.equal(parts.speakers, 18, '12 speakers and 6 committee portraits');
+  assert.equal(parts.opens, 8, 'eight buttons open a form');
 
-  const globeMovement = await evaluate(`(() => {
-    const canvas = document.querySelector('#heroCanvas');
-    const bounds = canvas.getBoundingClientRect();
-    const originalArc = CanvasRenderingContext2D.prototype.arc;
-    let venue = null;
-    // The venue's 6px dot is drawn once per frame. Capture its projected position.
-    CanvasRenderingContext2D.prototype.arc = function(x, y, radius, ...rest) {
-      if (Math.abs(radius - 6) < 0.01) venue = { x, y };
-      return originalArc.call(this, x, y, radius, ...rest);
-    };
-    const key = name => canvas.dispatchEvent(new KeyboardEvent('keydown', {
-      key: name, bubbles: true, cancelable: true
-    }));
-    const pointer = (target, type, x, y) => target.dispatchEvent(new MouseEvent(type, {
-      clientX: x, clientY: y, bubbles: true, cancelable: true
-    }));
-    const x = bounds.left + bounds.width / 2;
-    const y = bounds.top + bounds.height / 2;
-    try {
-      key('Home');
-      const start = { ...venue };
-      pointer(canvas, 'pointerdown', x, y);
-      pointer(window, 'pointermove', x, y - 50);
-      const dragUp = { ...venue };
-      pointer(window, 'pointerup', x, y - 50);
-      key('Home');
-      pointer(canvas, 'pointerdown', x, y);
-      pointer(window, 'pointermove', x, y + 50);
-      const dragDown = { ...venue };
-      pointer(window, 'pointerup', x, y + 50);
-      key('Home');
-      pointer(canvas, 'pointerdown', x, y);
-      pointer(window, 'pointermove', x + 50, y);
-      const dragRight = { ...venue };
-      pointer(window, 'pointerup', x + 50, y);
-      key('Home');
-      key('ArrowUp');
-      const arrowUp = { ...venue };
-      key('Home');
-      key('ArrowDown');
-      const arrowDown = { ...venue };
-      return { start, dragUp, dragDown, dragRight, arrowUp, arrowDown };
-    } finally {
-      CanvasRenderingContext2D.prototype.arc = originalArc;
+  // a track row opens the abstract form with that track chosen
+  const track = await evaluate(`(() => {
+    document.querySelectorAll('.tk-go')[5].click();
+    const d = document.getElementById('dlgAbstract'), v = document.getElementById('a-track').value, open = d.open;
+    d.close(); document.documentElement.style.overflow = '';
+    return [document.querySelectorAll('.tk-go').length, open, v];
+  })()`);
+  assert.deepEqual(track, [8, true, 'AI, Digital Health, and Computational Medicine'], 'each track starts its own abstract');
+
+  // About: a pinned story at a desktop size. Scrolled to the end, the last objective holds the screen at "5 / 5".
+  await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await sleep(400);
+  const storyState = await evaluate(`(async () => {
+    const sec = document.getElementById('about');
+    window.dispatchEvent(new Event('resize'));
+    await new Promise(r => setTimeout(r, 200));
+    const on = sec.classList.contains('story');
+    window.scrollTo(0, sec.offsetTop + sec.offsetHeight - innerHeight - 5);
+    await new Promise(r => setTimeout(r, 400));
+    const last = sec.querySelectorAll('.obj li')[4];
+    return { on, count: sec.querySelector('.story-count span').textContent, last: getComputedStyle(last).opacity, lede: getComputedStyle(sec.querySelector('.story-intro')).opacity };
+  })()`);
+  assert.ok(storyState.on, 'the About story runs at 1440x900');
+  assert.equal(storyState.count, '5 / 5'); assert.equal(storyState.last, '1'); assert.equal(storyState.lede, '0');
+  await evaluate('window.scrollTo(0, 0)');
+
+  // the fee finder answers from the published tables: a foreign student with membership, late rate, pays $600
+  const fee = await evaluate(`(async () => {
+    const set = (n, v) => { const i = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); };
+    set('ff-category', '1'); set('ff-origin', 'foreign'); set('ff-package', 'member'); set('ff-rate', 'late');
+    await new Promise(r => setTimeout(r, 500));
+    return [document.getElementById('finderPrice').textContent, document.querySelector('.tbl td.is-picked').textContent.trim()];
+  })()`);
+  assert.deepEqual(fee, ['$600', '$600'], 'the finder shows the price and marks its cell');
+  assert.equal(parts.lenis, 'function', 'smooth scroll loaded');
+  assert.ok(parts.ready, 'hero entrance ran');
+  assert.match(parts.body, /Archivo/);
+
+  // every Register and Submit-an-abstract button opens its form; a filled form offers ways to send it
+  const forms = await evaluate(`(async () => {
+    const out = [];
+    for (const a of document.querySelectorAll('[data-open]')) {
+      a.click();
+      const d = document.querySelector(a.dataset.open === 'register' ? '#dlgRegister' : '#dlgAbstract');
+      out.push(d.open); d.close(); document.documentElement.style.overflow = '';
     }
+    const d = document.getElementById('dlgRegister'); d.showModal();
+    const f = document.getElementById('form-registration');
+    for (const el of f.querySelectorAll('[data-req]')) {
+      if (el.tagName === 'SELECT') { el.selectedIndex = el.options.length > 1 ? 1 : 0; el.dispatchEvent(new Event('change')); }
+      else el.value = el.type === 'email' ? 'test@example.org' : 'Test value';
+    }
+    const phone = f.querySelector('[data-phone]'); if (phone) phone.value = '9876543210';
+    f.requestSubmit();
+    await new Promise(r => setTimeout(r, 200));
+    const st = f.querySelector('.dlg-status');
+    const res = { opened: out, status: st.className, gmail: !!st.querySelector('a[href^="https://mail.google.com"]'), bad: [...f.querySelectorAll('.f.bad label')].map(l => l.textContent) };
+    d.close();
+    return res;
   })()`);
-  assert.ok(globeMovement.dragUp.y < globeMovement.start.y, 'upward drag moves globe content up');
-  assert.ok(globeMovement.dragDown.y > globeMovement.start.y, 'downward drag moves globe content down');
-  assert.ok(globeMovement.arrowUp.y < globeMovement.start.y, 'Up arrow moves globe content up');
-  assert.ok(globeMovement.arrowDown.y > globeMovement.start.y, 'Down arrow moves globe content down');
-  assert.ok(globeMovement.dragRight.x > globeMovement.start.x, 'rightward drag still moves globe content right');
+  assert.ok(forms.opened.every(Boolean), 'every form button opens its dialog');
+  assert.deepEqual(forms.bad, [], 'filled form validates');
+  assert.equal(forms.status, 'dlg-status ok', 'a filled form is accepted');
+  assert.ok(forms.gmail, 'with no endpoint, the form offers Gmail');
 
-  for (const [width, mobile] of [[1280, false], [375, true], [360, true], [320, true]]) {
-    await command('Emulation.setDeviceMetricsOverride', { width, height: 812, deviceScaleFactor: 1, mobile });
-    await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
-    const overflow = await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
-    const offenders = overflow ? await evaluate(`[...document.querySelectorAll('body *')]
-      .filter(element => element.getBoundingClientRect().right > innerWidth + 1 && !element.closest('.tbl-scroll'))
-      .slice(0, 12).map(element => ({ tag: element.tagName, className: element.className?.baseVal || element.className }))`) : [];
-    const sizes = overflow ? await evaluate(`['html','body','.wrap','.tbl-scroll','.tbl'].map(selector => {
-      const element = document.querySelector(selector), rect = element.getBoundingClientRect();
-      return [selector, rect.left, rect.right, element.clientWidth, element.scrollWidth];
-    })`) : [];
-    const internals = overflow ? await evaluate(`[...document.querySelectorAll('body *')]
-      .filter(element => element.scrollWidth > element.clientWidth + 1 && !element.closest('.tbl-scroll'))
-      .slice(0, 12).map(element => [element.tagName, element.className?.baseVal || element.className,
-        element.clientWidth, element.scrollWidth])`) : [];
-    assert.equal(overflow, 0, `no horizontal overflow at ${width}px: ${JSON.stringify({offenders,sizes,internals})}`);
-  }
-  if (process.env.SBRS_CAPTURE) {
-    await evaluate("document.querySelector('#hosts').scrollIntoView({ behavior: 'instant' })");
-    await evaluate('new Promise(resolve => setTimeout(resolve, 850))');
-    const shot = await command('Page.captureScreenshot', { format: 'png' });
-    await writeFile(`${process.env.SBRS_CAPTURE}-hosts-small.png`, Buffer.from(shot.data, 'base64'));
-    await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
-  }
-  if (process.env.SBRS_CAPTURE) {
-    await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
-    await evaluate("document.querySelector('#speakers').scrollIntoView({ behavior: 'instant' })");
-    await evaluate('new Promise(resolve => setTimeout(resolve, 850))');
-    const shot = await command('Page.captureScreenshot', { format: 'png' });
-    await writeFile(`${process.env.SBRS_CAPTURE}-speakers.png`, Buffer.from(shot.data, 'base64'));
-    await evaluate('window.scrollTo(0, 0)');
-  }
-  await command('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
-  if (process.env.SBRS_CAPTURE) {
-    const shot = await command('Page.captureScreenshot', { format: 'png' });
-    await writeFile(`${process.env.SBRS_CAPTURE}-mobile.png`, Buffer.from(shot.data, 'base64'));
-  }
-  const menu = await evaluate(`(() => {
-    const toggle = document.querySelector('#navToggle');
-    toggle.click();
-    const opened = toggle.getAttribute('aria-expanded');
-    document.querySelector('#nav a[href="#speakers"]').click();
-    return { opened, closed: toggle.getAttribute('aria-expanded'), hash: location.hash };
-  })()`);
-  assert.deepEqual(menu, { opened: 'true', closed: 'false', hash: '#speakers' });
+  // every image loads, once lazy images are pulled in
+  await evaluate(`document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')`);
+  await sleep(1500);
+  const broken = await evaluate(`[...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'))`);
+  assert.deepEqual(broken, [], 'every image loads');
 
-  const filter = await evaluate(`(() => {
-    document.querySelector('[data-filter="china"]').click();
-    const china = [...document.querySelectorAll('#spkGrid .spk')].filter(card => !card.hidden).length;
-    document.querySelector('[data-filter="all"]').click();
-    return { china, all: [...document.querySelectorAll('#spkGrid .spk')].filter(card => !card.hidden).length };
-  })()`);
-  assert.deepEqual(filter, { china: 2, all: 12 });
 
-  const form = await evaluate(`(() => {
-    document.querySelector('[data-open="register"]').click();
-    const dialog = document.querySelector('#dlgRegister');
-    dialog.querySelector('[type="submit"]').click();
-    return { opened: dialog.open, invalid: dialog.querySelectorAll('[aria-invalid="true"]').length };
-  })()`);
-  assert.equal(form.opened, true);
-  assert.ok(form.invalid > 0, 'empty form shows validation');
-  assert.deepEqual(errors, [], 'no browser JavaScript errors');
+  // the menu opens and Escape closes it
+  const menu = await evaluate(`(() => { const b = document.querySelector('.menu-btn'), p = document.getElementById('menuPanel'); b.click(); const a = p.hidden; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return [a, p.hidden]; })()`);
+  assert.deepEqual(menu, [false, true], 'menu opens and closes');
+
+  // no sideways scroll on phones
+  for (const width of [390, 375, 360, 320]) {
+    await command('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: true });
+    await sleep(300);
+    const over = await evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+    assert.ok(over <= 0, `no horizontal overflow at ${width}px (${over}px)`);
+  }
+  assert.deepEqual(errors, [], 'no console errors');
   console.log('Static site smoke test passed');
 } finally {
-  if (socket?.readyState === WebSocket.OPEN) socket.close();
+  try { socket?.close(); } catch {}
   browser.kill();
-  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 150 });
+  await sleep(300);
+  await rm(profile, { recursive: true, force: true }).catch(() => {});
 }

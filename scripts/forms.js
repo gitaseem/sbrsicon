@@ -92,8 +92,35 @@ var COUNTRIES = window.SBRS.countryRows;
            "&body=" + encodeURIComponent(lines);
   }
 
+  function gmailLink(data){
+    var lines = Object.keys(data).map(function(k){ return k + ": " + data[k]; }).join("\n");
+    var subject = data.form === "abstract" ? "SBRS ICON 2027 — Abstract Submission" : "SBRS ICON 2027 — Registration";
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(FORM_MAILTO) +
+           "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines);
+  }
+
   $$("form[data-kind]").forEach(function(form){
     var status = $(".dlg-status", form), btn = $("button[type=submit]", form);
+
+    function readyToSend(data){
+      var text = Object.keys(data).map(function(k){ return k + ": " + data[k]; }).join("\n");
+      status.className = "dlg-status ok";
+      status.innerHTML = "";
+      var lead = document.createElement("span");
+      lead.textContent = "Ready. Send it to " + FORM_MAILTO + " with ";
+      var g = document.createElement("a"); g.href = gmailLink(data); g.target = "_blank"; g.rel = "noopener"; g.textContent = "Gmail";
+      var e = document.createElement("a"); e.href = mailtoFallback(data); e.textContent = "your email app";
+      var c = document.createElement("button"); c.type = "button"; c.className = "linkish"; c.textContent = "copy the details";
+      c.addEventListener("click", function(){
+        var done = function(){ c.textContent = "copied"; };
+        if(navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){});
+      });
+      status.appendChild(lead); status.appendChild(g); status.appendChild(document.createTextNode(", "));
+      status.appendChild(e); status.appendChild(document.createTextNode(", or ")); status.appendChild(c);
+      status.appendChild(document.createTextNode("."));
+      btn.disabled = false;
+      g.focus();
+    }
 
     fields(form).forEach(function(el){
       el.addEventListener("blur", function(){ validateField(el); });
@@ -136,7 +163,9 @@ var COUNTRIES = window.SBRS.countryRows;
         btn.disabled = false;
       }
 
-      if(!FORM_ENDPOINT){ window.location.href = mailtoFallback(data); ok(); return; }
+      // No endpoint yet: a mailto link alone does nothing on a computer with no email app, so offer three ways
+      // to send the filled form, Gmail in the browser first.
+      if(!FORM_ENDPOINT){ readyToSend(data); return; }
 
       var body = new URLSearchParams();
       Object.keys(data).forEach(function(k){ body.append(k, data[k]); });

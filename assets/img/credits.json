@@ -1,0 +1,94 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f102357350.jpg",
+   "files": [
+    "photo-f102357350-500.jpg",
+    "photo-f102357350-960.jpg",
+    "photo-f102357350.jpg"
+   ],
+   "id": "f102357350",
+   "alt": "3-D Bioprinting",
+   "by": "National Center for Advancing Translational Sciences",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:3-D_Bioprinting.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f76996372.jpg",
+   "files": [
+    "photo-f76996372-500.jpg",
+    "photo-f76996372-960.jpg",
+    "photo-f76996372.jpg"
+   ],
+   "id": "f76996372",
+   "alt": "Bioprinting",
+   "by": "Philip Ezze",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bioprinting.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f102357363.jpg",
+   "files": [
+    "photo-f102357363-500.jpg",
+    "photo-f102357363-960.jpg",
+    "photo-f102357363.jpg"
+   ],
+   "id": "f102357363",
+   "alt": "Making 3-D Bioprinted Tissue",
+   "by": "National Center for Advancing Translational Sciences",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_3-D_Bioprinted_Tissue.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f45239318-960.jpg",
+   "files": [
+    "photo-f45239318-500.jpg",
+    "photo-f45239318-960.jpg"
+   ],
+   "id": "f45239318",
+   "alt": "Cell metabolism and color",
+   "by": "Zhiguo.he",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cell_metabolism_and_color.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f24053277.jpg",
+   "files": [
+    "photo-f24053277-500.jpg",
+    "photo-f24053277-960.jpg",
+    "photo-f24053277.jpg"
+   ],
+   "id": "f24053277",
+   "alt": "Well cell culture plates",
+   "by": "Diane A. Reid (Photographer)",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Well_cell_culture_plates.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f84890870.jpg",
+   "files": [
+    "photo-f84890870-500.jpg",
+    "photo-f84890870-960.jpg",
+    "photo-f84890870.jpg"
+   ],
+   "id": "f84890870",
+   "alt": "Scientist during work with Scanning Electron Microscope",
+   "by": "Gabriela P.",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Scientist_during_work_with_Scanning_Electron_Microscope.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
