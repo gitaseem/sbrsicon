@@ -355,7 +355,36 @@ a{color:inherit}
 .spo-table thead th{font-size:1.05rem;font-weight:650;color:var(--navy);background:var(--card)}
 .spo-table tbody th{width:30%;font-weight:600;color:var(--ink)}
 .spo-table th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
-@media (max-width:600px){.spo-table table{min-width:640px;font-size:.88rem}.spo-table tbody th{width:140px;min-width:140px;padding:12px}.spo-table td,.spo-table thead th{padding:12px}}
+/* On a phone the table gives way to one tier at a time (agency.js builds it from the table): four tier buttons, then
+   that tier's benefits as a list, what it does not include listed after. Without script the table stays, scrolling. */
+.spo-tiers{display:none}
+@media (max-width:600px){
+  .spo-table table{min-width:640px;font-size:.88rem}.spo-table tbody th{width:140px;min-width:140px;padding:12px}.spo-table td,.spo-table thead th{padding:12px}
+  .js .spo-table{display:none}
+  .js .spo-tiers{display:block;margin:0 var(--gut)}
+}
+.spo-tabs{position:sticky;top:72px;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 8px 24px rgba(11,31,68,.08)}
+.spo-tab{min-height:44px;padding:0 4px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;transition:background-color var(--fast) linear,color var(--fast) linear}
+.spo-tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.spo-tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.spo-panel{margin-top:12px;padding:6px 18px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.spo-has,.spo-no{margin:0;padding:0;list-style:none}
+.spo-has li{display:grid;gap:3px;padding:13px 0;border-bottom:1px solid var(--line)}
+.spo-has li:last-child{border-bottom:0}
+.spo-has .k{font-size:.82rem;font-weight:600;color:var(--muted);line-height:1.3}
+.spo-has .v{font-size:1.02rem;font-weight:650;color:var(--ink);line-height:1.3}
+.spo-has .num{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.spo-has .num .v{grid-row:1;grid-column:2;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.spo-has .tick{grid-template-columns:22px minmax(0,1fr);align-items:center;gap:12px}
+.spo-has .tick::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%2326794A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.spo-has .tick .k{font-size:.95rem;color:var(--ink)}
+.spo-no-k{margin:14px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;font-weight:650;color:var(--muted)}
+.spo-no li{position:relative;padding:5px 0 5px 22px;font-size:.88rem;color:var(--muted);line-height:1.3}
+.spo-no li::before{content:"";position:absolute;left:4px;top:50%;width:10px;height:2px;background:rgba(11,31,68,.25)}
+/* switching tier: the new list rises in, 30ms apart */
+.spo-panel.fresh li{animation:tier-in 420ms var(--ease) both;animation-delay:calc(var(--i,0) * 30ms)}
+@keyframes tier-in{from{opacity:0;translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.spo-panel.fresh li{animation:none}}
 .spo-table td{position:relative;width:17.5%;color:var(--muted);transition:background-color var(--fast) linear}
 .spo-table td.n{font-size:1.25rem;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .spo-table td.yes::before{content:"";display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%2326794A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
@@ -529,6 +558,9 @@ main{position:relative;z-index:1;background:var(--paper)}
   .tbl th,.tbl td{padding-inline:10px}
   .cols a,.foot-low a{display:inline-flex;align-items:center;min-height:32px}
 }
+/* Fees on a phone: the fee finder alone gives the price, so the full tables are left out (the notes stay). Without
+   script there is no finder, and the tables show as before. */
+@media (max-width:600px){ .has-finder .fee-block{display:none} .finder-opts{grid-template-columns:minmax(0,1fr)} .finder-opts fieldset{grid-column:auto} }
 
 /* ---------- reduced motion: everything in place ---------- */
 @media (prefers-reduced-motion:reduce){

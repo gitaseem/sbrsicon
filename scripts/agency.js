@@ -137,6 +137,55 @@ if(heroCount){
   setTimeout(function(){ drawCount(); setInterval(drawCount, 6e4); }, 6e4 - Date.now() % 6e4);
 }
 
+/* ---------- sponsorship benefits on a phone: one tier at a time ----------
+ * Built from the comparison table (the one source): a row of tier buttons and that tier's benefits as a list, what
+ * it includes first, then what it does not. CSS shows it instead of the table on narrow screens. */
+(function(){
+  var table = $(".spo-table table");
+  if(!table) return;
+  var tiers = $$("thead th", table).slice(1).map(function(th){ return th.textContent.trim(); });
+  var rows = $$("tbody tr", table).map(function(tr){
+    return { label: tr.cells[0].textContent.trim(), cells: Array.prototype.slice.call(tr.cells, 1) };
+  });
+  var box = document.createElement("div"); box.className = "spo-tiers";
+  var bar = document.createElement("div"); bar.className = "spo-tabs"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Sponsorship tier");
+  var panel = document.createElement("div"); panel.className = "spo-panel"; panel.setAttribute("role", "tabpanel"); panel.id = "spoPanel";
+  var tabs = tiers.map(function(name, t){
+    var b = document.createElement("button"); b.type = "button"; b.className = "spo-tab"; b.textContent = name;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "spoPanel"); b.id = "spoTab" + t;
+    b.addEventListener("click", function(){
+      show(t, true);
+      // if the list had been read partway down, bring the new tier's list to its start, just under the buttons
+      var top = panel.getBoundingClientRect().top, under = bar.getBoundingClientRect().bottom + 12;
+      if(top < under){ var y = scrollY() + top - under; if(lenis) lenis.scrollTo(y, { immediate:true }); else window.scrollTo(0, y); }
+    });
+    b.addEventListener("keydown", function(e){
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if(k){ e.preventDefault(); var n = (t + k + tiers.length) % tiers.length; show(n, true); tabs[n].focus(); }
+    });
+    bar.appendChild(b); return b;
+  });
+  function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function show(t, animate){
+    tabs.forEach(function(b, i){ b.setAttribute("aria-selected", i === t ? "true" : "false"); b.tabIndex = i === t ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", "spoTab" + t);
+    var yes = [], no = [];
+    rows.forEach(function(r){
+      var c = r.cells[t];
+      if(c.classList.contains("no")) no.push("<li>" + esc(r.label) + "</li>");
+      else if(c.classList.contains("yes")) yes.push('<li class="tick"><span class="k">' + esc(r.label) + "</span></li>");
+      else yes.push('<li' + (c.classList.contains("n") ? ' class="num"' : "") + '><span class="k">' + esc(r.label) + '</span><span class="v">' + esc(c.textContent.trim()) + "</span></li>");
+    });
+    panel.innerHTML = '<ul class="spo-has">' + yes.join("") + "</ul>" +
+      (no.length ? '<p class="spo-no-k">Not included in ' + esc(tiers[t]) + '</p><ul class="spo-no">' + no.join("") + "</ul>" : "");
+    if(animate && !RM){ panel.classList.remove("fresh"); void panel.offsetWidth; panel.classList.add("fresh"); }
+    $$("li", panel).forEach(function(li, i){ li.style.setProperty("--i", Math.min(i, 12)); });
+  }
+  box.appendChild(bar); box.appendChild(panel);
+  $(".spo-table").after(box);
+  show(0, false);
+})();
+
 /* ---------- each track row starts an abstract for that track (from the main site) ---------- */
 var abstractOpener = $('a[data-open="abstract"]'), trackSelect = $("#a-track"), abstractDialog = $("#dlgAbstract");
 if(abstractOpener && trackSelect && abstractDialog && abstractDialog.showModal){
