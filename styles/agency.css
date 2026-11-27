@@ -75,7 +75,7 @@ a{color:inherit}
 .cells{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:0;transition:opacity 1.2s linear;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 38%,#000 64%);mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 38%,#000 64%)}
 .cells.on{opacity:1}
-@media (max-width:760px){.cells{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 55%,#000 78%);mask-image:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 55%,#000 78%)}}
+@media (max-width:760px){.cells{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 70%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 70%,rgba(0,0,0,.45) 100%)}}
 .pc{transform-box:fill-box;transform-origin:50% 50%}
 /* the pieces can be pushed, dragged and burst; the page still scrolls when a touch starts elsewhere */
 .mark.live .pc{cursor:grab;touch-action:none}
@@ -219,6 +219,8 @@ a{color:inherit}
 @media (max-width:900px){
   .story-intro{grid-template-columns:minmax(0,1fr)}
   .about-facts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  /* on a phone the story has room for the text alone; the facts repeat it, so the story leaves them out */
+  .about.story .about-facts{display:none}
 }
 
 .story-theme{display:grid;justify-items:center;gap:clamp(14px,2vw,24px);margin:clamp(40px,6vw,80px) 0;padding:0 var(--gut);text-align:center}
@@ -500,8 +502,19 @@ main{position:relative;z-index:1;background:var(--paper)}
 /* ---------- narrow screens ---------- */
 @media (max-width:1100px){.sp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.spo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
-  .mark{top:auto;bottom:-4%;right:-22%;width:92vw;transform:none;opacity:.9}
-  .hero{align-items:flex-start;padding-top:110px;padding-bottom:42vw}
+  /* the mark sits behind the text, large and faint, so it marks the hero without taking room or covering words */
+  .hero{align-items:flex-start;padding-top:96px;padding-bottom:64px}
+  .mark{top:50%;bottom:auto;right:-12vw;width:min(96vw,460px);transform:translateY(-50%);opacity:.38;pointer-events:none}
+  .mark .pc{pointer-events:none}
+  /* the text fills the screen: date and intro at the top, a larger title in the middle, the actions at the foot */
+  .hero{padding-bottom:28px}
+  .hero-in{display:flex;flex-direction:column;min-height:calc(100svh - 124px)}
+  .hero-title{margin-block:auto;padding-block:24px;font-size:min(11.6vw,3.6rem)}
+  .hero-kicker{font-size:1.1rem}
+  .hero-cta{margin-top:0}
+  .hero-count b{font-size:2.1rem}
+  .mark-hint{display:none}
+  .scroll-cue{display:none}
   .work,.work.flip{grid-template-columns:1fr;min-height:0;padding-block:clamp(36px,8vw,60px)}
   .work.flip .work-media{order:0}
   .work.flip .work-text{text-align:left;justify-self:start}

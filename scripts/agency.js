@@ -318,6 +318,25 @@ if(sx){
   if(RM) sx.classList.add("static");
   else sxParts = { frame: $(".sx-frame", sx), media: $(".sx-media", sx), scrim: $(".sx-scrim", sx), title: $(".sx-title", sx), hint: $(".sx-hint", sx), overlay: $(".sx-overlay", sx) };
 }
+/* ---------- hero text answers the scroll, like the mark beside it ----------
+ * As the hero scrolls away the three title lines part sideways, alternating direction and further for each line,
+ * the way the mark's pieces part; the lines above and the buttons below lift a little faster and fade first.
+ * Uses the `translate` property, so the load entrance (on `transform`) is untouched. Off under reduced motion. */
+var heroParts = RM ? null : {
+  lines: $$(".hero-title .line"),
+  above: $$(".hero-chips, .hero-kicker"),
+  below: $$(".hero-cta")
+};
+var LINE_SHIFT = [-0.05, 0.08, -0.11];     // fraction of the screen width each line travels by the end
+function drawHeroText(y){
+  var k = smoothstep(0, vh * 0.9, y), w = window.innerWidth;
+  heroParts.lines.forEach(function(l, i){
+    l.style.translate = (LINE_SHIFT[i % 3] * w * k).toFixed(1) + "px " + (-y * 0.12).toFixed(1) + "px";
+    l.style.opacity = (1 - 0.55 * k).toFixed(3);
+  });
+  heroParts.above.forEach(function(el){ el.style.translate = "0 " + (-y * 0.28).toFixed(1) + "px"; el.style.filter = y > 0 ? "opacity(" + (1 - smoothstep(0, vh * 0.45, y)).toFixed(3) + ")" : ""; });
+  heroParts.below.forEach(function(el){ el.style.translate = "0 " + (-y * 0.06).toFixed(1) + "px"; el.style.filter = y > 0 ? "opacity(" + (1 - smoothstep(vh * 0.1, vh * 0.6, y)).toFixed(3) + ")" : ""; });
+}
 function smoothstep(a, b, x){ var t = clamp((x - a) / (b - a || 1e-6), 0, 1); return t * t * (3 - 2 * t); }
 function drawExpand(){
   var r = sx.getBoundingClientRect();
@@ -389,6 +408,7 @@ function frame(){
     drift[i] = [d[0] * k, d[1] * k, d[2] * k];
     place(i);
   });
+  if(heroParts && y < vh * 1.3) drawHeroText(y);
   medias.forEach(function(m){
     var r = m.getBoundingClientRect();
     if(r.bottom < -100 || r.top > vh + 100) return;
