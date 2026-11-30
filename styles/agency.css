@@ -154,6 +154,12 @@ a{color:inherit}
 .work.flip .work-text{text-align:right;justify-self:end}
 .work-media{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:46% 54% 50% 50% / 50% 50% 50% 50%;background:#E6E3DA;will-change:border-radius,transform;transform-origin:50% 60%}
 .work-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+/* Touch screens: the print plays once on arrival, in 18 layers, as a transition (agency.js adds .touch-print). */
+.touch-print .work-media{border-radius:50%;will-change:auto;transform:scale(.9);transition:transform 1.1s var(--ease)}
+.touch-print .work-media img{will-change:auto;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s steps(18,end) .1s}
+.touch-print .work-media.printed{transform:none}
+.touch-print .work-media.printed img{clip-path:inset(0)}
+.touch-print .nozzle{display:none}
 /* the bioprinter (agency.js): a green nozzle line at the layer being printed, its head at the print point */
 .nozzle{position:absolute;left:0;right:0;top:0;z-index:2;height:2px;background:rgba(56,169,101,.55);opacity:0;pointer-events:none}
 .nozzle i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--green-brand);box-shadow:0 0 0 4px rgba(56,169,101,.25)}
@@ -230,6 +236,8 @@ a{color:inherit}
 .statement-text{max-width:15em;font-size:clamp(2rem,4.6vw,4.4rem);font-weight:650;line-height:1.04;letter-spacing:-.035em;color:var(--blue)}
 .statement-text .w{display:inline-block;white-space:nowrap}
 .statement-text .c{display:inline-block;will-change:transform,opacity}
+/* on touch screens the ~80 letters are not given a layer each: they move only during the theme step */
+@media (hover:none) and (pointer:coarse){ .statement-text .c{will-change:auto} }
 .objectives{padding:0}
 .objectives .sub{padding:0 var(--gut)}
 
@@ -425,6 +433,9 @@ a{color:inherit}
 .sx{position:relative;height:255vh;height:255svh}
 .sx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .sx-frame{position:absolute;inset:0;clip-path:inset(21% 29% 21% 29% round 24px);will-change:clip-path;background:#E6E3DA}
+/* touch screens: the frame opens by transform (agency.js), so the photograph is never repainted while scrolling */
+.sx.touch .sx-frame{clip-path:none;overflow:hidden;border-radius:24px;will-change:transform;transform:scale(.84,.46)}
+.sx.touch .sx-frame.full{border-radius:0}
 .sx-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.35);will-change:transform}
 .sx-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,22,60,.82),rgba(3,22,60,.1) 50%,rgba(3,22,60,.25));opacity:0;pointer-events:none}
 .sx-overlay{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px;padding:0 var(--gut) clamp(28px,6vh,64px);color:#fff;font-size:clamp(1.1rem,1.7vw,1.5rem);font-weight:550;line-height:1.35;opacity:0;will-change:opacity,transform}

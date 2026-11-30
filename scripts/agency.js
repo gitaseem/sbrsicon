@@ -374,7 +374,7 @@ var medias = $$(".work-media"), about = $(".about-media");
 var sx = $("#venueExpand"), sxParts = null;
 if(sx){
   if(RM) sx.classList.add("static");
-  else sxParts = { frame: $(".sx-frame", sx), media: $(".sx-media", sx), scrim: $(".sx-scrim", sx), title: $(".sx-title", sx), hint: $(".sx-hint", sx), overlay: $(".sx-overlay", sx) };
+  else { if(TOUCH) sx.classList.add("touch"); sxParts = { frame: $(".sx-frame", sx), media: $(".sx-media", sx), scrim: $(".sx-scrim", sx), title: $(".sx-title", sx), hint: $(".sx-hint", sx), overlay: $(".sx-overlay", sx) }; }
 }
 /* ---------- hero text answers the scroll, like the mark beside it ----------
  * As the hero scrolls away the three title lines part sideways, alternating direction and further for each line,
@@ -386,14 +386,18 @@ var heroParts = RM ? null : {
   below: $$(".hero-cta")
 };
 var LINE_SHIFT = [-0.05, 0.08, -0.11];     // fraction of the screen width each line travels by the end
+function fade(el, v){
+  if(TOUCH) el.style.opacity = v == null ? "" : v;
+  else el.style.filter = v == null ? "" : "opacity(" + v + ")";
+}
 function drawHeroText(y){
   var k = smoothstep(0, vh * 0.9, y), w = window.innerWidth;
   heroParts.lines.forEach(function(l, i){
     l.style.translate = (LINE_SHIFT[i % 3] * w * k).toFixed(1) + "px " + (-y * 0.12).toFixed(1) + "px";
     l.style.opacity = (1 - 0.55 * k).toFixed(3);
   });
-  heroParts.above.forEach(function(el){ el.style.translate = "0 " + (-y * 0.28).toFixed(1) + "px"; el.style.filter = y > 0 ? "opacity(" + (1 - smoothstep(0, vh * 0.45, y)).toFixed(3) + ")" : ""; });
-  heroParts.below.forEach(function(el){ el.style.translate = "0 " + (-y * 0.06).toFixed(1) + "px"; el.style.filter = y > 0 ? "opacity(" + (1 - smoothstep(vh * 0.1, vh * 0.6, y)).toFixed(3) + ")" : ""; });
+  heroParts.above.forEach(function(el){ el.style.translate = "0 " + (-y * 0.28).toFixed(1) + "px"; fade(el, y > 0 ? (1 - smoothstep(0, vh * 0.45, y)).toFixed(3) : null); });
+  heroParts.below.forEach(function(el){ el.style.translate = "0 " + (-y * 0.06).toFixed(1) + "px"; fade(el, y > 0 ? (1 - smoothstep(vh * 0.1, vh * 0.6, y)).toFixed(3) : null); });
 }
 function smoothstep(a, b, x){ var t = clamp((x - a) / (b - a || 1e-6), 0, 1); return t * t * (3 - 2 * t); }
 function drawExpand(){
@@ -403,8 +407,16 @@ function drawExpand(){
   var sw = narrow ? 84 : 42, shh = narrow ? 46 : 58;           // the resting card, as % of the stage
   var w = sw + (100 - sw) * e, h = shh + (100 - shh) * e, rad = 24 * (1 - e);
   var X = sxParts;
-  X.frame.style.clipPath = "inset(" + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% " + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% round " + rad.toFixed(1) + "px)";
-  X.media.style.transform = "scale(" + (1.35 - 0.35 * e).toFixed(4) + ")";
+  var z = 1.35 - 0.35 * e;
+  if(TOUCH){
+    // the frame scales to the card and the photograph inside scales back by the same amount: the same picture, composited
+    X.frame.style.transform = "scale(" + (w / 100).toFixed(4) + "," + (h / 100).toFixed(4) + ")";
+    X.media.style.transform = "scale(" + (z * 100 / w).toFixed(4) + "," + (z * 100 / h).toFixed(4) + ")";
+    X.frame.classList.toggle("full", e > 0.995);
+  } else {
+    X.frame.style.clipPath = "inset(" + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% " + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% round " + rad.toFixed(1) + "px)";
+    X.media.style.transform = "scale(" + z.toFixed(4) + ")";
+  }
   X.scrim.style.opacity = e.toFixed(3);
   var out = smoothstep(0.1, 0.42, p);      // the title clears before the opening frame reaches it
   X.title.style.opacity = (1 - out).toFixed(3);
@@ -450,8 +462,17 @@ function shapeMedia(m){
          : headX.toFixed(2) + "% " + top.toFixed(2) + "%," + headX.toFixed(2) + "% " + layerTop.toFixed(2) + "%,100% " + layerTop.toFixed(2) + "%,100% " + top.toFixed(2) + "%,") +
     "100% " + top.toFixed(2) + "%,100% 100%)";
   noz.style.opacity = "1";
-  noz.style.transform = "translateY(" + (layerTop / 100 * m.offsetHeight).toFixed(1) + "px)";
+  noz.style.transform = "translateY(" + (layerTop / 100 * (m._h || m.offsetHeight)).toFixed(1) + "px)";
   noz.firstChild.style.left = headX.toFixed(2) + "%";
+}
+// On a touch screen the page scrolls on its own thread; an effect redrawn from the scroll position lags the finger and
+// repaints the photograph every frame. So there the print plays once as the photograph arrives, as a CSS transition.
+if(TOUCH && !RM && "IntersectionObserver" in window){
+  doc.classList.add("touch-print");
+  var printIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("printed"); printIO.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -15% 0px" });
+  medias.forEach(function(m){ printIO.observe(m); });
 }
 medias.forEach(function(m){
   var noz = document.createElement("span"), head = document.createElement("i");
@@ -467,8 +488,10 @@ function frame(){
     place(i);
   });
   if(heroParts && y < vh * 1.3) drawHeroText(y);
-  medias.forEach(function(m){
-    var r = m.getBoundingClientRect();
+  // every box is read before any style is written, so the frame costs one layout, not one per photograph
+  var boxes = TOUCH ? [] : medias.map(function(m){ var r = m.getBoundingClientRect(); m._h = m.offsetHeight; return r; });
+  if(!TOUCH) medias.forEach(function(m, mi){
+    var r = boxes[mi];
     if(r.bottom < -100 || r.top > vh + 100) return;
     var enter = clamp((vh - r.top) / (vh * 0.8), 0, 1), leave = clamp(r.bottom / (vh * 0.55), 0, 1);
     m._s = ease(Math.min(enter, leave));
@@ -483,13 +506,14 @@ function frame(){
   if(track){
     var tr = track.parentNode.getBoundingClientRect();
     if(tr.bottom > 0 && tr.top < vh){
-      var word = track.children[2], fromMid = (tr.top + tr.height / 2) - vh / 2;
-      var centred = window.innerWidth / 2 - (word.offsetLeft + word.offsetWidth / 2);
+      var fromMid = (tr.top + tr.height / 2) - vh / 2;
+      if(marqueeC == null){ var word = track.children[2]; marqueeC = window.innerWidth / 2 - (word.offsetLeft + word.offsetWidth / 2); }
+      var centred = marqueeC;
       track.style.transform = "translate3d(" + (centred + fromMid * 0.5).toFixed(1) + "px,0,0)";
     }
   }
 }
-var track = $(".marquee .marquee-track");
+var track = $(".marquee .marquee-track"), marqueeC = null;
 
 /* ---------- the mark: pieces shy away from the cursor, can be dragged, burst on a click, and spring home ---------- */
 var markEl = $(".mark"), hint = $(".mark-hint"), heroEl = $(".hero");
@@ -603,13 +627,14 @@ window.addEventListener("scroll", onScroll, { passive: true });
 // The story is laid out again only when the width changes, or the height by more than a phone's address bar.
 var lastW = window.innerWidth, lastH = window.innerHeight;
 window.addEventListener("resize", function(){
+  marqueeC = null;
   footer();
   if(window.innerWidth !== lastW || Math.abs(window.innerHeight - lastH) > 120){ lastW = window.innerWidth; lastH = window.innerHeight; layoutStory(); }
   if(!RM) frame();
 }, { passive: true });
 layoutStory();
 footer(); footLabel(); if(!RM) frame();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ footer(); layoutStory(); if(!RM) frame(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ marqueeC = null; footer(); layoutStory(); if(!RM) frame(); });
 window.addEventListener("load", footer);
 
 // the hero enters once the fonts are in, so its lines rise in their own shapes

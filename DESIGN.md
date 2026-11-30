@@ -20,6 +20,7 @@ This branch replaces the site with one page modelled on an agency-template layou
 - **Forms.** Every Register and Submit an abstract button opens the main site's dialog. With no endpoint set in `scripts/config.js`, a filled form offers Gmail, the email app or a copy of the details.
 - **Photographs.** Four highlight photographs are stand-ins from Wikimedia Commons (credited in the footer).
 - **Reduced motion.** Native scroll, no marquee, ovals in place, the theme shown whole, the mark still.
+- **Touch screens.** The page scrolls natively (no Lenis) and nothing repaints a photograph from the scroll: the hero tissue holds still, the highlight print plays once on arrival as a CSS transition, the venue frame opens by transform with the photograph counter-scaled, the hero text fades by opacity, the pills drop their blur and the theme letters get no layers of their own.
 
 The notes below describe the light multi-section site on `flyer-blue` and `main`.
 
