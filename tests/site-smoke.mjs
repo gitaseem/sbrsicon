@@ -83,7 +83,7 @@ try {
   const home = await evaluate(`document.querySelector('.mark .p4').style.transform`);
   assert.match(dragged, /translate\(-\d/, 'a dragged piece follows the pointer');
   assert.match(home, /translate\(-?0(\.0+)?px,\s*-?0(\.0+)?px\) rotate\(-?0(\.0+)?deg\)/, 'and springs home');
-  assert.equal(parts.works, 4); assert.equal(parts.tracks, 8); assert.equal(parts.speakers, 18, '12 speakers and 6 committee portraits');
+  assert.equal(parts.works, 4); assert.equal(parts.tracks, 8); assert.equal(parts.speakers, 22, '16 speakers and 6 committee portraits');
   assert.equal(parts.opens, 8, 'eight buttons open a form');
 
   // a track row opens the abstract form with that track chosen

@@ -8,6 +8,9 @@
 var cv = document.getElementById("cells");
 if(!cv) return;
 var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// On a touch screen the tissue holds still while the page scrolls (it still grows in and answers a tap): redrawing a
+// full-screen shader on every scroll frame is too much for a phone.
+var TOUCH = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
 var gl = cv.getContext("webgl", { alpha:true, premultipliedAlpha:true, antialias:false, depth:false, powerPreference:"low-power" });
 if(!gl) return;
 
@@ -83,7 +86,7 @@ var U = {}; ["R","T","M","L","D","G","P"].forEach(function(k){ U[k] = gl.getUnif
 var dpr = 1, mouse = { x:-9999, y:-9999 }, lens = 0, lensTo = 0, t = 1.7, grow = RM ? 1 : 0, born = 0;
 var pulse = { x:0, y:0, t0:-1 }, frame = 0, onScreen = true;
 function size(){
-  dpr = Math.min(window.devicePixelRatio || 1, cv.clientWidth < 700 ? 1.25 : 1.5);
+  dpr = Math.min(window.devicePixelRatio || 1, TOUCH ? 1 : cv.clientWidth < 700 ? 1.25 : 1.5);
   var w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
   if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
 }
@@ -101,7 +104,7 @@ function tick(now){
   frame = 0;
   if(grow < 1){ grow = Math.min(1, (now - born) / 1800); }
   lens += (lensTo - lens) * 0.12;
-  t = 1.7 + window.scrollY * 0.0016;
+  if(!TOUCH) t = 1.7 + window.scrollY * 0.0016;
   draw(now);
   var a = pulseAge(now);
   if(grow < 1 || Math.abs(lensTo - lens) > 0.004 || (a >= 0 && a <= 1)) kick();
@@ -127,7 +130,7 @@ hero.addEventListener("click", function(e){
   var r = cv.getBoundingClientRect();
   pulse = { x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() }; kick();
 });
-window.addEventListener("scroll", kick, { passive:true });
+if(!TOUCH) window.addEventListener("scroll", kick, { passive:true });
 if("IntersectionObserver" in window) new IntersectionObserver(function(e){ onScreen = e[0].isIntersecting; if(onScreen) kick(); }).observe(cv);
 cv.addEventListener("webglcontextlost", function(e){ e.preventDefault(); onScreen = false; });
 })();

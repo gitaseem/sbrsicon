@@ -13,7 +13,10 @@ var vh = window.innerHeight;
 
 /* ---------- smooth scroll ---------- */
 var lenis = null;
-if(!RM && window.Lenis){
+// Only for a mouse or trackpad: a finger already scrolls natively and smoothly, and the library would only add work
+// to every touch-scroll frame.
+var TOUCH = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
+if(!RM && !TOUCH && window.Lenis){
   lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
 }
@@ -291,10 +294,13 @@ var story = null;
 function resetStory(){
   var s = story;
   [s.intro, s.theme, s.goals].concat(s.items).forEach(function(el){ el.style.opacity = ""; el.style.transform = ""; });
-  s.inks.forEach(function(w){ w.style.removeProperty("--i"); });
-  s.facts.forEach(function(f){ f.el.style.removeProperty("--f"); });
-  s.chars.forEach(function(c){ c.style.opacity = ""; c.style.transform = ""; });
+  s.inks.forEach(function(w){ w.style.removeProperty("--i"); w._v = null; });
+  s.facts.forEach(function(f){ f.el.style.removeProperty("--f"); f.el._v = null; });
+  s.chars.forEach(function(c){ c.style.opacity = ""; c.style.transform = ""; c._v = null; });
 }
+// The story writes a style only when its value changes: most of ~170 words and ~80 letters are settled on any frame,
+// and rewriting them all every frame is what made touch scrolling stutter on phones.
+function putVar(el, name, v){ if(el._v !== v){ el._v = v; el.style.setProperty(name, v); } }
 function layoutStory(){
   if(!story) return;
   var s = story, fits = false;
@@ -318,9 +324,9 @@ function drawStory(){
   // 0 - .30 the introduction inks in; .30 - .36 it hands over to the theme; .36 - .52 the theme's letters rise;
   // .52 - .58 the theme hands over to the objectives; .58 - 1 one objective at a time.
   var front = clamp(p / 0.28, 0, 1) * (s.inks.length + 6);
-  s.inks.forEach(function(w, i){ w.style.setProperty("--i", clamp((front - i) / 6, 0, 1).toFixed(3)); });
+  s.inks.forEach(function(w, i){ putVar(w, "--i", clamp((front - i) / 6, 0, 1).toFixed(2)); });
   var ledeOut = clamp((p - 0.30) / 0.05, 0, 1);
-  s.facts.forEach(function(f){ f.el.style.setProperty("--f", clamp((front - f.at) / 6, 0, 1).toFixed(3)); });
+  s.facts.forEach(function(f){ putVar(f.el, "--f", clamp((front - f.at) / 6, 0, 1).toFixed(2)); });
   s.intro.style.opacity = (1 - ledeOut).toFixed(3);
   s.intro.style.transform = "translateY(" + (ledeOut * -36).toFixed(1) + "px)";
   var themeIn = clamp((p - 0.32) / 0.05, 0, 1), themeOut = clamp((p - 0.52) / 0.05, 0, 1);
@@ -329,8 +335,11 @@ function drawStory(){
   var P = clamp((p - 0.34) / 0.14, 0, 1), N = s.chars.length, spread = 7;
   for(var k = 0; k < N; k++){
     var c = ease(clamp((P * (N + spread) - k) / spread, 0, 1));
-    s.chars[k].style.opacity = c.toFixed(3);
-    s.chars[k].style.transform = c >= 1 ? "" : "translateY(" + ((1 - c) * 70).toFixed(1) + "%) scale(" + (0.55 + 0.45 * c).toFixed(3) + ")";
+    var ch = s.chars[k], cv = c.toFixed(3);
+    if(ch._v === cv) continue;
+    ch._v = cv;
+    ch.style.opacity = cv;
+    ch.style.transform = c >= 1 ? "" : "translateY(" + ((1 - c) * 70).toFixed(1) + "%) scale(" + (0.55 + 0.45 * c).toFixed(3) + ")";
   }
   var goalsIn = clamp((p - 0.54) / 0.04, 0, 1);
   s.goals.style.opacity = goalsIn.toFixed(3);
