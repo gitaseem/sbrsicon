@@ -390,8 +390,10 @@ var medias = $$(".work-media"), about = $(".about-media");
  * 1.35x to 1x; the title lifts away from 10% to 42%, before the frame reaches it; the details fade in from 68%. It then holds for .35 screens. */
 var sx = $("#venueExpand"), sxParts = null;
 if(sx){
-  if(RM) sx.classList.add("static");
-  else { if(TOUCH) sx.classList.add("touch"); sxParts = { frame: $(".sx-frame", sx), media: $(".sx-media", sx), scrim: $(".sx-scrim", sx), title: $(".sx-title", sx), hint: $(".sx-hint", sx), overlay: $(".sx-overlay", sx) }; }
+  // On a touch screen the venue is not pinned: a pinned stage redrawn from the scroll looks stuck under the finger,
+  // so phones get the still version (the photograph whole, the details under it), as with reduced motion.
+  if(RM || TOUCH) sx.classList.add("static");
+  else { sxParts = { frame: $(".sx-frame", sx), media: $(".sx-media", sx), scrim: $(".sx-scrim", sx), title: $(".sx-title", sx), hint: $(".sx-hint", sx), overlay: $(".sx-overlay", sx) }; }
 }
 /* ---------- hero text answers the scroll, like the mark beside it ----------
  * As the hero scrolls away the three title lines part sideways, alternating direction and further for each line,
@@ -425,15 +427,8 @@ function drawExpand(){
   var w = sw + (100 - sw) * e, h = shh + (100 - shh) * e, rad = 24 * (1 - e);
   var X = sxParts;
   var z = 1.35 - 0.35 * e;
-  if(TOUCH){
-    // the frame scales to the card and the photograph inside scales back by the same amount: the same picture, composited
-    X.frame.style.transform = "scale(" + (w / 100).toFixed(4) + "," + (h / 100).toFixed(4) + ")";
-    X.media.style.transform = "scale(" + (z * 100 / w).toFixed(4) + "," + (z * 100 / h).toFixed(4) + ")";
-    X.frame.classList.toggle("full", e > 0.995);
-  } else {
-    X.frame.style.clipPath = "inset(" + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% " + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% round " + rad.toFixed(1) + "px)";
-    X.media.style.transform = "scale(" + z.toFixed(4) + ")";
-  }
+  X.frame.style.clipPath = "inset(" + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% " + ((100 - h) / 2).toFixed(2) + "% " + ((100 - w) / 2).toFixed(2) + "% round " + rad.toFixed(1) + "px)";
+  X.media.style.transform = "scale(" + z.toFixed(4) + ")";
   X.scrim.style.opacity = e.toFixed(3);
   var out = smoothstep(0.1, 0.42, p);      // the title clears before the opening frame reaches it
   X.title.style.opacity = (1 - out).toFixed(3);

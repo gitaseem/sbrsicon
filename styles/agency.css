@@ -450,9 +450,6 @@ a{color:inherit}
 .sx{position:relative;height:255vh;height:255svh}
 .sx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .sx-frame{position:absolute;inset:0;clip-path:inset(21% 29% 21% 29% round 24px);will-change:clip-path;background:#E6E3DA}
-/* touch screens: the frame opens by transform (agency.js), so the photograph is never repainted while scrolling */
-.sx.touch .sx-frame{clip-path:none;overflow:hidden;border-radius:24px;will-change:transform;transform:scale(.84,.46)}
-.sx.touch .sx-frame.full{border-radius:0}
 .sx-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.35);will-change:transform}
 .sx-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,22,60,.82),rgba(3,22,60,.1) 50%,rgba(3,22,60,.25));opacity:0;pointer-events:none}
 .sx-overlay{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px;padding:0 var(--gut) clamp(28px,6vh,64px);color:#fff;font-size:clamp(1.1rem,1.7vw,1.5rem);font-weight:550;line-height:1.35;opacity:0;will-change:opacity,transform}
@@ -471,6 +468,15 @@ a{color:inherit}
 .sx.static .sx-hint{display:none}
 .sx.static .sx-stage{display:flex;flex-direction:column}
 .sx.static .sx-title{order:-1}
+/* on a narrow screen the details sit under the photograph in ink, so they never run over its edges */
+@media (max-width:760px){
+  .sx.static .sx-frame{aspect-ratio:auto;clip-path:none;background:none}
+  .sx.static .sx-media{position:static;display:block;height:auto;aspect-ratio:4/3;border-radius:20px}
+  .sx.static .sx-scrim{display:none}
+  .sx.static .sx-overlay{position:static;padding:clamp(18px,5vw,28px) 0 0;color:var(--ink);font-size:1.1rem}
+  .sx.static .sx-overlay a{color:var(--blue)}
+  .sx.static .sx-overlay :focus-visible{outline-color:var(--blue)}
+}
 
 /* ---------- accommodation ---------- */
 .stay{padding:clamp(50px,9vw,130px) 0;background:var(--mint)}
