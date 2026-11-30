@@ -301,8 +301,25 @@ function resetStory(){
 // The story writes a style only when its value changes: most of ~170 words and ~80 letters are settled on any frame,
 // and rewriting them all every frame is what made touch scrolling stutter on phones.
 function putVar(el, name, v){ if(el._v !== v){ el._v = v; el.style.setProperty(name, v); } }
+// On a touch screen the About story is not pinned to the scroll (redrawing ~250 words and letters per frame lags the
+// finger). It is plain text that plays on its own clock as each part arrives: the introduction inks in word by word,
+// the theme's letters rise, each objective rises in turn. CSS transitions only; nothing runs per scroll frame.
+var timedStory = false;
+function playStory(){
+  var s = story; timedStory = true;
+  s.section.classList.add("tplay");
+  s.inks.forEach(function(w, i){ w.style.setProperty("--n", i); });
+  s.chars.forEach(function(c, i){ c.style.setProperty("--k", i); });
+  var parts = [s.intro, s.theme].concat(s.items);
+  if(!("IntersectionObserver" in window)){ parts.forEach(function(el){ el.classList.add("on"); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -18% 0px" });
+  parts.forEach(function(el){ io.observe(el); });
+}
 function layoutStory(){
   if(!story) return;
+  if(TOUCH){ if(!timedStory) playStory(); return; }
   var s = story, fits = false;
   s.section.classList.add("story"); s.count.hidden = false;
   resetStory();
@@ -482,12 +499,15 @@ medias.forEach(function(m){
 function frame(){
   vh = window.innerHeight;
   var y = scrollY();
-  if(y < vh * 1.3) pieces.forEach(function(p, i){
+  if(y < vh * 1.3 && !TOUCH) pieces.forEach(function(p, i){
     var d = DRIFT[i], k = y / 100;
     drift[i] = [d[0] * k, d[1] * k, d[2] * k];
     place(i);
   });
-  if(heroParts && y < vh * 1.3) drawHeroText(y);
+  // On a touch screen the hero text does not follow the finger: past a quarter screen the lines part on their own clock
+  // (a CSS transition) and come back together at the top.
+  if(heroParts && TOUCH){ if(y > 0) heroEl.classList.add("tpart"); heroEl.classList.toggle("parted", y > vh * 0.22); }
+  else if(heroParts && y < vh * 1.3) drawHeroText(y);
   // every box is read before any style is written, so the frame costs one layout, not one per photograph
   var boxes = TOUCH ? [] : medias.map(function(m){ var r = m.getBoundingClientRect(); m._h = m.offsetHeight; return r; });
   if(!TOUCH) medias.forEach(function(m, mi){

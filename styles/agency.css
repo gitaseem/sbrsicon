@@ -112,6 +112,16 @@ a{color:inherit}
 .js.ready .hero-chips,.js.ready .hero-kicker,.js.ready .hero-sub,.js.ready .hero-cta,.js.ready .scroll-cue{opacity:1;transform:none}
 .js.ready .pc{opacity:1;translate:0 0}
 
+/* touch screens: the hero text parts on its own clock once the page is scrolled (agency.js adds .tpart, then .parted) */
+.hero.tpart .hero-title .line{transition:translate .8s var(--ease),opacity .6s linear}
+.hero.tpart .hero-chips,.hero.tpart .hero-kicker,.hero.tpart .hero-cta{transition:opacity .45s linear,transform 1s var(--ease),translate .7s var(--ease)}
+.hero.parted .hero-title .line{opacity:.45}
+.hero.parted .hero-title .line:nth-child(1){translate:-5vw -14px}
+.hero.parted .hero-title .line:nth-child(2){translate:8vw -14px}
+.hero.parted .hero-title .line:nth-child(3){translate:-11vw -14px}
+.js.ready .hero.parted .hero-chips,.js.ready .hero.parted .hero-kicker{opacity:0;translate:0 -40px}
+.js.ready .hero.parted .hero-cta{opacity:0;translate:0 -10px}
+
 /* ---------- organizers: logo cards that lift, light up under the cursor and name the institution ---------- */
 .orgs{padding:clamp(28px,4vw,56px) var(--gut) clamp(40px,6vw,80px)}
 .orgs-k{max-width:40em;margin-bottom:18px;font-size:.92rem;font-weight:600;color:var(--muted)}
@@ -256,6 +266,13 @@ a{color:inherit}
 .about.story .obj{display:grid;border:0}
 .about.story .obj li{grid-area:1/1;align-self:start;padding:0 var(--gut);border:0;font-size:calc(clamp(1.7rem,3.8vw,3.6rem) * var(--story-scale,1));font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .about.story .obj li::after{font-size:.4em}
+/* touch screens: the story plays on its own clock as each part arrives (agency.js adds .tplay and .on) */
+.about.tplay .ink{color:rgba(11,31,68,.3);transition:color .45s linear calc(var(--n,0) * 14ms)}
+.about.tplay .story-intro.on .ink{color:var(--ink)}
+.about.tplay .statement-text .c{opacity:0;transform:translateY(70%) scale(.55);transition:opacity .5s var(--ease) calc(var(--k,0) * 24ms),transform .7s var(--ease) calc(var(--k,0) * 24ms)}
+.about.tplay .story-theme.on .c{opacity:1;transform:none}
+.about.tplay .obj li{opacity:0;translate:0 24px;transition:opacity .7s var(--ease),translate .7s var(--ease)}
+.about.tplay .obj li.on{opacity:1;translate:0 0}
 .story-count{display:flex;align-items:center;gap:6px;margin:4px var(--gut) clamp(18px,3vh,32px);font-size:.88rem;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums}
 .story-count span{min-width:3.2em}
 .story-count i{display:block;flex:1;max-width:72px;height:2px;background:var(--line)}
