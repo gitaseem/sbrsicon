@@ -598,6 +598,45 @@ main{position:relative;z-index:1;background:var(--paper)}
    script there is no finder, and the tables show as before. */
 @media (max-width:600px){ .has-finder .fee-block{display:none} .finder-opts{grid-template-columns:minmax(0,1fr)} .finder-opts fieldset{grid-column:auto} }
 
+/* ---------- touch screens: motion tied to the scroll, run by the browser off the main thread ----------
+   agency.js adds .sda when the browser has scroll-driven animations. Only translate, scale, rotate and opacity
+   are animated, so the phone's compositor keeps them in step with the finger. Older browsers keep the timed versions.
+   The hero ranges start at 2px, with no backwards fill, so the load entrance (opacity and transform transitions) is left alone at the top. */
+@supports (animation-timeline: view()){
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .sda .hero-title .line{animation:sda-l1 linear both;animation-timeline:scroll(root);animation-range:0px 90vh}
+  .sda .hero-title .line:nth-child(2){animation-name:sda-l2}
+  .sda .hero-title .line:nth-child(3){animation-name:sda-l3}
+  .sda .hero-chips,.sda .hero-kicker{animation:sda-up linear forwards;animation-timeline:scroll(root);animation-range:2px 45vh}
+  .sda .hero-cta{animation:sda-up2 linear forwards;animation-timeline:scroll(root);animation-range:2px 60vh}
+  .sda.ready .mark .pc{animation:sda-p1 linear forwards;animation-timeline:scroll(root);animation-range:2px 130vh}
+  .sda.ready .mark .p2{animation-name:sda-p2}
+  .sda.ready .mark .p3{animation-name:sda-p3}
+  .sda.ready .mark .p4{animation-name:sda-p4}
+  .sda .marquee-track{animation:sda-mq linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .sda .marquee,.sda .work-media{overflow:clip}   /* hidden would make each its own scroller, and view() would look at it */
+  .sda.touch-print .work-media{transform:none}
+  .sda .work-media{animation:sda-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  .sda .work-media img{scale:1.14;animation:sda-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .sda .sx.static .sx-media{animation:sda-open linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  .sda .sx.static .sx-title{animation:sda-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}
+}
+@keyframes sda-l1{to{translate:-5vw -11vh;opacity:.45}}
+@keyframes sda-l2{to{translate:8vw -11vh;opacity:.45}}
+@keyframes sda-l3{to{translate:-11vw -11vh;opacity:.45}}
+@keyframes sda-up{from{translate:0 0;opacity:1}to{translate:0 -13vh;opacity:0}}
+@keyframes sda-up2{from{translate:0 0;opacity:1}to{translate:0 -4vh;opacity:0}}
+@keyframes sda-p1{from{translate:0 0;rotate:0deg}to{translate:-60px 40px;rotate:-20deg}}
+@keyframes sda-p2{from{translate:0 0;rotate:0deg}to{translate:50px -30px;rotate:15deg}}
+@keyframes sda-p3{from{translate:0 0;rotate:0deg}to{translate:-30px 70px;rotate:10deg}}
+@keyframes sda-p4{from{translate:0 0;rotate:0deg}to{translate:70px -80px;rotate:-25deg}}
+@keyframes sda-mq{from{translate:calc(var(--mc,0px) + 45vh) 0}to{translate:calc(var(--mc,0px) - 45vh) 0}}
+@keyframes sda-grow{from{scale:.82}to{scale:1}}
+@keyframes sda-drift{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes sda-open{from{scale:.88;translate:0 48px}to{scale:1;translate:0 0}}
+@keyframes sda-rise{from{translate:0 40px;opacity:0}to{translate:0 0;opacity:1}}
+
 /* ---------- reduced motion: everything in place ---------- */
 @media (prefers-reduced-motion:reduce){
   .js .hero-title .line>span,.js .hero-chips,.js .hero-kicker,.js .hero-sub,.js .hero-cta,.js .scroll-cue,.js .work-text>*,.js .pc{opacity:1!important;transform:none!important;translate:none!important;transition:none!important}

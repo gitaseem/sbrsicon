@@ -16,6 +16,10 @@ var lenis = null;
 // Only for a mouse or trackpad: a finger already scrolls natively and smoothly, and the library would only add work
 // to every touch-scroll frame.
 var TOUCH = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
+// On a touch screen with scroll-driven animations, CSS ties the hero, the mark, the marquee, the photographs and the
+// venue to the scroll (styles/agency.css, .sda); the browser runs them off the main thread, so they keep up with the finger.
+var SDA = TOUCH && !RM && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+if(SDA) document.documentElement.classList.add("sda");
 if(!RM && !TOUCH && window.Lenis){
   lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
@@ -501,7 +505,8 @@ function frame(){
   });
   // On a touch screen the hero text does not follow the finger: past a quarter screen the lines part on their own clock
   // (a CSS transition) and come back together at the top.
-  if(heroParts && TOUCH){ if(y > 0) heroEl.classList.add("tpart"); heroEl.classList.toggle("parted", y > vh * 0.22); }
+  if(SDA){}
+  else if(heroParts && TOUCH){ if(y > 0) heroEl.classList.add("tpart"); heroEl.classList.toggle("parted", y > vh * 0.22); }
   else if(heroParts && y < vh * 1.3) drawHeroText(y);
   // every box is read before any style is written, so the frame costs one layout, not one per photograph
   var boxes = TOUCH ? [] : medias.map(function(m){ var r = m.getBoundingClientRect(); m._h = m.offsetHeight; return r; });
@@ -524,6 +529,7 @@ function frame(){
       var fromMid = (tr.top + tr.height / 2) - vh / 2;
       if(marqueeC == null){ var word = track.children[2]; marqueeC = window.innerWidth / 2 - (word.offsetLeft + word.offsetWidth / 2); }
       var centred = marqueeC;
+      if(SDA){ if(track._mc !== centred){ track._mc = centred; track.style.setProperty("--mc", centred.toFixed(1) + "px"); } return; }
       track.style.transform = "translate3d(" + (centred + fromMid * 0.5).toFixed(1) + "px,0,0)";
     }
   }
