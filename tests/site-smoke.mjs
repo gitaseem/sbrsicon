@@ -65,12 +65,12 @@ try {
   })`);
   assert.equal(parts.styles, 1, 'one stylesheet');
   assert.equal(parts.scripts, 6, 'lenis, config, countries, forms, the cell field and the page script');
-  assert.deepEqual(parts.sections, ['hero', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'venue', 'stay', 'committee']);
+  assert.deepEqual(parts.sections, ['hero', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'donate', 'venue', 'stay', 'committee']);
   // the professor's content, as on the main site
   assert.equal(parts.lede, 'The Sustainable Biomanufacturers & Research Society (SBRS) i', 'the introduction is the given text');
   assert.equal(parts.theme, 'Advanced Materials Meet Intelligent Design and Sustainable Healthcare Innovation');
   assert.equal(parts.objectives, 5); assert.equal(parts.roles, 12); assert.equal(parts.dates, 7);
-  assert.equal(parts.tables, 2); assert.equal(parts.tiers, 4); assert.equal(parts.members, 10);
+  assert.equal(parts.tables, 2); assert.equal(parts.tiers, 4); assert.equal(parts.members, 28);
 
   // the mark: a dragged piece follows the pointer, and springs home once let go
   const pc = await evaluate(`(() => { const r = document.querySelector('.mark .p4').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
@@ -83,17 +83,17 @@ try {
   const home = await evaluate(`document.querySelector('.mark .p4').style.transform`);
   assert.match(dragged, /translate\(-\d/, 'a dragged piece follows the pointer');
   assert.match(home, /translate\(-?0(\.0+)?px,\s*-?0(\.0+)?px\) rotate\(-?0(\.0+)?deg\)/, 'and springs home');
-  assert.equal(parts.works, 4); assert.equal(parts.tracks, 8); assert.equal(parts.speakers, 22, '16 speakers and 6 committee portraits');
+  assert.equal(parts.works, 4); assert.equal(parts.tracks, 11); assert.equal(parts.speakers, 27, '21 speakers and 6 committee portraits');
   assert.equal(parts.opens, 8, 'eight buttons open a form');
 
   // a track row opens the abstract form with that track chosen
   const track = await evaluate(`(() => {
-    document.querySelectorAll('.tk-go')[5].click();
+    document.querySelectorAll('.tk-go')[7].click();
     const d = document.getElementById('dlgAbstract'), v = document.getElementById('a-track').value, open = d.open;
     d.close(); document.documentElement.style.overflow = '';
     return [document.querySelectorAll('.tk-go').length, open, v];
   })()`);
-  assert.deepEqual(track, [8, true, 'AI, Digital Health, and Computational Medicine'], 'each track starts its own abstract');
+  assert.deepEqual(track, [11, true, 'Bioelectronics, Neural Engineering and Human–Machine Interfaces'], 'each track starts its own abstract');
 
   // About: a pinned story at a desktop size. Scrolled to the end, the last objective holds the screen at "5 / 5".
   await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });

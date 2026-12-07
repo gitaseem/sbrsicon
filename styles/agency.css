@@ -357,6 +357,13 @@ a{color:inherit}
 .tbl .sep{border-left:1px solid var(--line)}
 .tbl .late{font-weight:500;color:var(--muted)}
 .tbl .hint{display:block;margin-top:2px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.fee-extra{margin-bottom:clamp(18px,2.4vw,28px);padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.fee-extra .sub{margin-bottom:10px}
+.fee-extra-price{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 6px}
+.fee-extra-price div{display:flex;align-items:baseline;gap:10px}
+.fee-extra-price dt{font-size:.85rem;font-weight:600;color:var(--muted)}
+.fee-extra-price dd{margin:0;font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fee-extra p{font-size:.9rem;color:var(--muted)}
 .fee-notes{display:grid;gap:6px;max-width:52em;margin:0;color:var(--muted)}
 .fee-notes strong{color:var(--ink)}
 
@@ -478,6 +485,11 @@ a{color:inherit}
   .sx.static .sx-overlay :focus-visible{outline-color:var(--blue)}
 }
 
+/* ---------- donations: a short note and one action ---------- */
+.donate{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
+.donate-text{max-width:36em;margin-bottom:clamp(22px,3vw,36px);padding:0 var(--gut);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500}
+.donate .spo-act{padding:0 var(--gut)}
+
 /* ---------- accommodation ---------- */
 .stay{padding:clamp(50px,9vw,130px) 0;background:var(--mint)}
 .stay-intro{max-width:40em;padding:0 var(--gut);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500}
@@ -496,6 +508,7 @@ a{color:inherit}
 .committee-list li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
 .committee-list strong{font-weight:650}
 .committee-list span{font-size:.9rem;color:var(--muted)}
+.members .tba{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
 
 /* ---------- speakers ---------- */
 .speakers{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
