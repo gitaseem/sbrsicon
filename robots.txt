@@ -1,0 +1,8 @@
+# SBRS ICON 2027: every crawler, including search and AI assistants, may read the whole site.
+User-agent: *
+Allow: /
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /apps-script/
+
+Sitemap: https://sbrsicon.onrender.com/sitemap.xml
