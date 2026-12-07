@@ -503,12 +503,27 @@ a{color:inherit}
 .committee{padding:clamp(50px,9vw,130px) 0 clamp(70px,10vw,150px);border-top:1px solid var(--line)}
 .sp-role{margin-top:12px;font-size:.78rem;font-weight:700;color:var(--green)}
 .sp-role+.sp-name{margin-top:2px}
-.members{margin-top:clamp(36px,5vw,64px);padding:0 var(--gut)}
-.committee-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.committee-list li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
-.committee-list strong{font-weight:650}
-.committee-list span{font-size:.9rem;color:var(--muted)}
-.members .tba{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+/* committee groups: a title with its count, then a card per member with a monogram */
+.members{margin-top:clamp(44px,6vw,80px);padding:0 var(--gut)}
+.members-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:clamp(16px,2vw,24px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.members-title{margin:0;font-size:clamp(1.35rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.members-n{font-size:.8rem;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums}
+.committee-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.committee-list li{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform var(--fast) var(--ease),border-color var(--fast) linear,box-shadow var(--fast) linear}
+.committee-list li:hover{transform:translateY(-2px);border-color:rgba(5,102,242,.35);box-shadow:0 10px 24px -18px rgba(11,31,68,.45)}
+.committee-list .mono{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ice);color:var(--blue);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.committee-list li:nth-child(4n+2) .mono{background:var(--mint);color:var(--green)}
+.committee-list li:nth-child(4n+3) .mono{background:var(--navy);color:#fff}
+.committee-list li:nth-child(4n+4) .mono{background:var(--green);color:#fff}
+.committee-list p{display:grid;gap:2px;margin:0;min-width:0}
+.committee-list strong{font-weight:650;line-height:1.25}
+.committee-list .who{font-size:.8rem;font-weight:650;color:var(--green)}
+.committee-list .aff{font-size:.88rem;color:var(--muted);line-height:1.35}
+@media (max-width:600px){.committee-list{gap:8px}.committee-list li{gap:12px;padding:12px 14px}.committee-list .mono{width:36px;height:36px;font-size:.75rem}}
+.members-tba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.tba-card{padding:clamp(20px,2.4vw,28px);border:1.5px dashed rgba(11,31,68,.22);border-radius:16px}
+.tba-card p{margin-top:8px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.committee-list li{transition:none}.committee-list li:hover{transform:none}}
 
 /* ---------- speakers ---------- */
 .speakers{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
