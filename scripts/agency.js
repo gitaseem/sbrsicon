@@ -467,7 +467,7 @@ function shapeMedia(m){
   for(var i = 0; i < 8; i++) cur.push((from[i] + (OVAL[i] - from[i]) * s).toFixed(2));
   m.style.borderRadius = radius(cur);
   m.style.transform = "scale(" + (0.8 + 0.2 * s).toFixed(4) + ")";
-  var img = m.firstElementChild, noz = m._noz;
+  var img = m._img || (m._img = m.querySelector("img")), noz = m._noz;
   img.style.transform = "scale(" + (1.18 - 0.1 * s).toFixed(4) + ")";
   var built = (m._p == null ? 1 : m._p) * LAYERS, done = Math.floor(built), part = built - done;
   if(done >= LAYERS){ img.style.clipPath = ""; noz.style.opacity = "0"; return; }
