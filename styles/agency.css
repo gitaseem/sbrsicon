@@ -240,6 +240,8 @@ a{color:inherit}
   /* on a phone the story has room for the text alone; the facts repeat it, so the story leaves them out */
   .about.story .about-facts{display:none}
 }
+/* phones: the introduction already says all of this */
+@media (max-width:600px){.about-facts{display:none}}
 
 .story-theme{display:grid;justify-items:center;gap:clamp(14px,2vw,24px);margin:clamp(40px,6vw,80px) 0;padding:0 var(--gut);text-align:center}
 .statement-k{font-size:.9rem;font-weight:650;color:var(--green);letter-spacing:.02em}
@@ -511,8 +513,8 @@ a{color:inherit}
 .committee-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin:0;padding:0;list-style:none}
 .committee-list li{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform var(--fast) var(--ease),border-color var(--fast) linear,box-shadow var(--fast) linear}
 .committee-list li:hover{transform:translateY(-2px);border-color:rgba(5,102,242,.35);box-shadow:0 10px 24px -18px rgba(11,31,68,.45)}
-.committee-list .mono{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ice);color:var(--blue);font-size:.85rem;font-weight:700;letter-spacing:.02em}
-.committee-list li:nth-child(4n+2) .mono{background:var(--mint);color:var(--green)}
+.committee-list .mono{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#C9DDFB;color:var(--blue);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.committee-list li:nth-child(4n+2) .mono{background:#C6E6D0;color:var(--green)}
 .committee-list li:nth-child(4n+3) .mono{background:var(--navy);color:#fff}
 .committee-list li:nth-child(4n+4) .mono{background:var(--green);color:#fff}
 .committee-list p{display:grid;gap:2px;margin:0;min-width:0}
