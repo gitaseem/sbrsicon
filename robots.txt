@@ -5,4 +5,4 @@ Disallow: /tests/
 Disallow: /tools/
 Disallow: /apps-script/
 
-Sitemap: https://sbrsicon.onrender.com/sitemap.xml
+Sitemap: https://sbrs-icon-2027.onrender.com/sitemap.xml

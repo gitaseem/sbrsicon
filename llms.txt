@@ -39,14 +39,14 @@ Diamond ₹5,00,000 / $6,000; Platinum ₹3,00,000 / $4,000; Gold ₹2,00,000 / 
 
 ## Pages
 
-- [Conference home](https://sbrsicon.onrender.com/): about, tracks, speakers, dates, fees, sponsorship, venue, accommodation and committee
-- [Tracks](https://sbrsicon.onrender.com/#tracks)
-- [Speakers](https://sbrsicon.onrender.com/#speakers)
-- [Important dates](https://sbrsicon.onrender.com/#dates)
-- [Registration fees](https://sbrsicon.onrender.com/#fees)
-- [Sponsorship](https://sbrsicon.onrender.com/#sponsors)
-- [Venue](https://sbrsicon.onrender.com/#venue)
-- [Committee](https://sbrsicon.onrender.com/#committee)
+- [Conference home](https://sbrs-icon-2027.onrender.com/): about, tracks, speakers, dates, fees, sponsorship, venue, accommodation and committee
+- [Tracks](https://sbrs-icon-2027.onrender.com/#tracks)
+- [Speakers](https://sbrs-icon-2027.onrender.com/#speakers)
+- [Important dates](https://sbrs-icon-2027.onrender.com/#dates)
+- [Registration fees](https://sbrs-icon-2027.onrender.com/#fees)
+- [Sponsorship](https://sbrs-icon-2027.onrender.com/#sponsors)
+- [Venue](https://sbrs-icon-2027.onrender.com/#venue)
+- [Committee](https://sbrs-icon-2027.onrender.com/#committee)
 - [SBRS, the organising society](https://www.sbrs.site)
 
 ## Contact
