@@ -56,7 +56,7 @@ try {
     tiers: document.querySelectorAll('.spo').length,
     members: document.querySelectorAll('.committee-list li').length,
     lede: document.querySelector('.about-lede').textContent.slice(0, 60),
-    theme: document.getElementById('statement').getAttribute('aria-label') || document.getElementById('statement').textContent,
+    theme: (document.querySelector('#statement .vh') || document.getElementById('statement')).textContent,
     lenis: typeof window.Lenis,
     ready: document.documentElement.classList.contains('ready'),
     speakers: document.querySelectorAll('.sp').length,

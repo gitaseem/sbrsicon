@@ -200,7 +200,7 @@ if(abstractOpener && trackSelect && abstractDialog && abstractDialog.showModal){
     var title = row.lastChild.textContent.trim();
     var go = document.createElement("button");
     go.type = "button"; go.className = "tk-go";
-    go.setAttribute("aria-label", "Submit an abstract to the track: " + title);
+    go.setAttribute("aria-label", "Submit abstract: " + title);
     go.innerHTML = '<span aria-hidden="true">Submit abstract <span class="ar">&rarr;</span></span>';
     go.addEventListener("click", function(){
       abstractOpener.click();
@@ -261,8 +261,9 @@ var story = null;
   if(RM || !panes || !intro || !lede || !theme || !goals || !items.length || !stText) return;
 
   var words = lede.textContent.trim().split(/\s+/);
-  lede.setAttribute("aria-label", lede.textContent.trim());
-  lede.textContent = "";
+  // screen readers read the whole text once from a hidden copy; the inked words are decoration
+  var ledeText = document.createElement("span"); ledeText.className = "vh"; ledeText.textContent = lede.textContent.trim();
+  lede.textContent = ""; lede.appendChild(ledeText);
   var inks = words.map(function(w, i){
     var span = document.createElement("span"); span.className = "ink"; span.textContent = w; span.setAttribute("aria-hidden", "true");
     lede.appendChild(span);
@@ -278,8 +279,8 @@ var story = null;
 
   // the theme: characters grouped by word, so lines break between words
   var chars = [], tWords = stText.textContent.trim().split(/\s+/);
-  stText.setAttribute("aria-label", stText.textContent.trim());
-  stText.textContent = "";
+  var stCopy = document.createElement("span"); stCopy.className = "vh"; stCopy.textContent = stText.textContent.trim();
+  stText.textContent = ""; stText.appendChild(stCopy);
   tWords.forEach(function(w, wi){
     var ws = document.createElement("span"); ws.className = "w"; ws.setAttribute("aria-hidden", "true");
     Array.prototype.forEach.call(w, function(ch){ var c = document.createElement("span"); c.className = "c"; c.textContent = ch; ws.appendChild(c); chars.push(c); });
