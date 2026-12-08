@@ -65,7 +65,7 @@ try {
   })`);
   assert.equal(parts.styles, 1, 'one stylesheet');
   assert.equal(parts.scripts, 6, 'lenis, config, countries, forms, the cell field and the page script');
-  assert.deepEqual(parts.sections, ['hero', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'donate', 'venue', 'stay', 'committee', 'partners']);
+  assert.deepEqual(parts.sections, ['hero', 'flyer-band', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'donate', 'venue', 'stay', 'committee', 'partners']);
   // the professor's content, as on the main site
   assert.equal(parts.lede, 'The Sustainable Biomanufacturers & Research Society (SBRS) i', 'the introduction is the given text');
   assert.equal(parts.theme, 'Advanced Materials Meet Intelligent Design and Sustainable Healthcare Innovation');

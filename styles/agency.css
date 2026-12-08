@@ -310,15 +310,21 @@ a{color:inherit}
 .tl-name{color:var(--muted)}
 .tl-item:last-child{background:var(--blue);color:#fff;border-bottom-color:var(--blue)}
 .tl-item:last-child .tl-name,.tl-item:last-child .tl-date small{color:#fff}
-/* downloadable flyer under the timeline */
-.flyer{display:grid;grid-template-columns:clamp(120px,16vw,200px) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin:clamp(36px,5vw,64px) var(--gut) 0}
-.flyer-thumb img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(11,31,68,.12),0 14px 32px -12px rgba(11,31,68,.35);transform:rotate(-2deg);transition:transform var(--fast) var(--ease)}
-.flyer:hover .flyer-thumb img{transform:rotate(0) translateY(-2px)}
-.flyer-title{margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
-.flyer-note{margin:10px 0 0;max-width:46ch;color:var(--muted);font-size:1rem;line-height:1.5}
-.flyer-act{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+/* the flyer, as its own card right under the hero: poster, what it is, the downloads */
+.flyer-band{padding:clamp(20px,3vw,40px) var(--gut) 0}
+.flyer-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,44px);padding:clamp(16px,2vw,24px) clamp(20px,3vw,40px) clamp(16px,2vw,24px) clamp(16px,2vw,24px);border-radius:20px;background:var(--ice);border:1px solid rgba(5,102,242,.14)}
+.flyer-thumb{display:block;width:clamp(72px,7vw,104px)}
+.flyer-thumb img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(11,31,68,.15),0 12px 24px -12px rgba(11,31,68,.45);transition:transform var(--fast) var(--ease)}
+.flyer-card:hover .flyer-thumb img{transform:translateY(-3px) rotate(-2deg)}
+.flyer-title{margin:0;font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.flyer-note{margin:8px 0 0;max-width:44ch;color:var(--muted);font-size:1rem;line-height:1.45}
+.flyer-act{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .flyer-size{font-weight:500;opacity:.75}
-@media (max-width:600px){.flyer{grid-template-columns:96px minmax(0,1fr);align-items:start}.flyer-act .btn-pill{padding:0 16px}}
+@media (max-width:760px){
+  .flyer-card{grid-template-columns:auto minmax(0,1fr);row-gap:16px;padding:16px}
+  .flyer-act{grid-column:1/-1}
+  .flyer-act .btn-pill{flex:1 1 auto}
+}
 @media (prefers-reduced-motion:reduce){.flyer-thumb img{transition:none}}
 
 /* ---------- the one entrance used below the hero: a section title rises through a mask, like the hero title ---------- */
@@ -502,9 +508,19 @@ a{color:inherit}
 .donate{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
 .donate-text{max-width:36em;margin-bottom:clamp(22px,3vw,36px);padding:0 var(--gut);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500}
 .donate .spo-act{padding:0 var(--gut)}
-.tax-note{max-width:44em;margin:clamp(28px,4vw,44px) var(--gut) 0;padding:clamp(20px,2.6vw,30px);border-radius:16px;background:var(--mint)}
+.tax-note{max-width:44em;margin:clamp(28px,4vw,44px) var(--gut) 0;padding:clamp(20px,2.6vw,30px);border-radius:16px;background:#D3EBDC;border:1px solid rgba(38,121,74,.22)}
 .tax-title{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:650;letter-spacing:-.02em;color:var(--green)}
 .tax-note p{margin-top:10px;line-height:1.55}
+.tax-note{position:relative;overflow:hidden}
+.tax-mark{display:block;margin-bottom:6px;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--green)}
+/* wide screens: the ask and the tax note sit side by side, tops aligned */
+@media (min-width:900px){
+  .donate-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,5vw,96px);align-items:start}
+  .donate-in>.sec-title{grid-column:1}
+  .donate-in>.donate-text,.donate-in>.spo-act{grid-column:1}
+  .donate-in>.tax-note{grid-column:2;grid-row:1/span 3;justify-self:end;width:calc(100% - var(--gut));max-width:40em;margin:0 var(--gut) 0 0}
+  .donate-in>.spo-act{align-self:start}
+}
 
 /* ---------- accommodation ---------- */
 .stay{padding:clamp(50px,9vw,130px) 0;background:var(--mint)}
