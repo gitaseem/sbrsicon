@@ -492,6 +492,9 @@ a{color:inherit}
 .donate{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
 .donate-text{max-width:36em;margin-bottom:clamp(22px,3vw,36px);padding:0 var(--gut);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500}
 .donate .spo-act{padding:0 var(--gut)}
+.tax-note{max-width:44em;margin:clamp(28px,4vw,44px) var(--gut) 0;padding:clamp(20px,2.6vw,30px);border-radius:16px;background:var(--mint)}
+.tax-title{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:650;letter-spacing:-.02em;color:var(--green)}
+.tax-note p{margin-top:10px;line-height:1.55}
 
 /* ---------- accommodation ---------- */
 .stay{padding:clamp(50px,9vw,130px) 0;background:var(--mint)}
@@ -523,9 +526,13 @@ a{color:inherit}
 .committee-list .who{font-size:.8rem;font-weight:650;color:var(--green)}
 .committee-list .aff{font-size:.88rem;color:var(--muted);line-height:1.35}
 @media (max-width:600px){.committee-list{gap:8px}.committee-list li{gap:12px;padding:12px 14px}.committee-list .mono{width:36px;height:36px;font-size:.75rem}}
-.members-tba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
-.tba-card{padding:clamp(20px,2.4vw,28px);border:1.5px dashed rgba(11,31,68,.22);border-radius:16px}
-.tba-card p{margin-top:8px;color:var(--muted)}
+/* sponsors of the conference, near the end of the page: a placeholder until they confirm */
+.partners{padding:clamp(50px,8vw,110px) var(--gut);border-top:1px solid var(--line)}
+.partners-in{padding:clamp(28px,4vw,52px);border:1.5px dashed rgba(11,31,68,.22);border-radius:24px;text-align:center}
+.partners-title{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.partners-soon{margin-top:14px;font-size:clamp(2rem,5vw,4rem);font-weight:650;letter-spacing:-.04em;line-height:1;color:var(--green)}
+.partners-note{max-width:34em;margin:16px auto 0;color:var(--muted)}
+.partners-note a{color:var(--blue);font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.committee-list li{transition:none}.committee-list li:hover{transform:none}}
 
 /* ---------- speakers ---------- */
