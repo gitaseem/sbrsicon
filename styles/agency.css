@@ -128,7 +128,7 @@ a{color:inherit}
 .org-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .org{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:180px;padding:22px;overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;transition:border-color var(--fast) linear,transform 220ms var(--ease)}
 .org::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(56,169,101,.16),transparent 70%);opacity:0;transition:opacity .35s linear}
-.org-role{justify-self:start;padding:4px 10px;border-radius:999px;background:var(--ice);font-size:.75rem;font-weight:650;color:var(--blue)}
+.org-role{justify-self:start;padding:4px 10px;border-radius:999px;background:var(--ice);font-size:.75rem;font-weight:650;color:#0455D6}
 .org-logo{display:flex;align-items:center;min-height:72px;grid-row:1}
 .org-logo img{width:auto;height:68px;transform-origin:0 50%;transition:transform 220ms var(--ease)}
 .org-name{align-self:end;max-width:24em;font-size:.95rem;font-weight:600;line-height:1.3;color:var(--ink)}
@@ -150,11 +150,6 @@ a{color:inherit}
 .mag{translate:var(--tx,0) var(--ty,0);transition:translate .5s var(--ease),transform .3s var(--ease),background-color .2s linear,color .2s linear,border-color .2s linear}
 .mag.pull{transition:translate .12s linear,transform .3s var(--ease),background-color .2s linear,color .2s linear,border-color .2s linear}
 
-/* ---------- marquee ---------- */
-.marquee{overflow:hidden;padding:clamp(36px,7vw,100px) 0 clamp(16px,3vw,48px)}
-.marquee-track{display:flex;align-items:center;width:max-content;will-change:transform}
-.marquee-track span{flex:none;font-size:min(8.6vw,9rem);font-weight:800;font-stretch:72%;line-height:1;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
-.marquee-track i{flex:none;width:.5em;height:.5em;margin:0 .45em;border-radius:50%;background:var(--green-brand);font-size:min(8.6vw,9rem)}
 
 /* ---------- highlight rows: a photograph in a blob that settles into an oval ---------- */
 .highlights{padding-bottom:clamp(40px,8vw,120px)}
@@ -178,7 +173,7 @@ a{color:inherit}
 .work-text{min-width:0;max-width:36rem}
 .work-text p{max-width:26em}
 .work.flip .work-text p{margin-left:auto}
-.work-n{display:inline-block;margin-bottom:14px;padding:4px 10px;border:0;border-radius:999px;background:var(--ice);font-size:.78rem;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.work-n{display:inline-block;margin-bottom:14px;padding:4px 10px;border:0;border-radius:999px;background:var(--ice);font-size:.78rem;font-weight:700;color:#0455D6;font-variant-numeric:tabular-nums}
 .work-text h3{font-size:clamp(1.9rem,3.2vw,3.4rem);font-weight:650;line-height:1;letter-spacing:-.035em;hyphens:auto;text-wrap:balance}
 .work-text h3 .hl{display:block;color:var(--green)}
 .work-text p{margin-top:16px;font-size:1rem;color:var(--muted)}
@@ -197,7 +192,7 @@ a{color:inherit}
 .sec-head p{color:var(--muted)}
 .track-list{border-top:1px solid var(--line);isolation:isolate}
 .track-list li{position:relative;display:flex;align-items:baseline;gap:18px;padding:clamp(14px,1.6vw,22px) var(--gut);border-bottom:1px solid var(--line);font-size:clamp(1.15rem,2.1vw,1.9rem);font-weight:500;line-height:1.2;letter-spacing:-.02em;transition:color .3s linear,padding-left .5s var(--ease)}
-.track-list .tn{flex:none;width:2.2em;font-size:.5em;font-weight:650;color:var(--sky);font-variant-numeric:tabular-nums;letter-spacing:0;transform:translateY(-.2em)}
+.track-list .tn{flex:none;width:2.2em;font-size:.5em;font-weight:650;color:#79B4F2;font-variant-numeric:tabular-nums;letter-spacing:0;transform:translateY(-.2em)}
 
 /* Each track row is a button that opens the abstract form with that track chosen: on hover or focus the row
    lightens and slides, and "Submit abstract" appears at the right (on touch it is always shown as an arrow). */
@@ -319,7 +314,8 @@ a{color:inherit}
 .flyer-title{margin:0;font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
 .flyer-note{margin:8px 0 0;max-width:44ch;color:var(--muted);font-size:1rem;line-height:1.45}
 .flyer-act{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.flyer-size{font-weight:500;opacity:.75}
+.flyer-size{font-weight:500}
+.btn-pill.line .flyer-size{opacity:.75}
 @media (max-width:760px){
   .flyer-card{grid-template-columns:auto minmax(0,1fr);row-gap:16px;padding:16px}
   .flyer-act{grid-column:1/-1}
@@ -328,9 +324,6 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.flyer-thumb img{transition:none}}
 
 /* ---------- the one entrance used below the hero: a section title rises through a mask, like the hero title ---------- */
-.js .sec-title .st{display:inline-block;transform:translateY(110%);transition:transform var(--reveal) var(--ease)}
-.js .sec-title{overflow:hidden;padding-bottom:.08em}
-.js .sec-title.in .st{transform:none}
 
 /* ---------- fees: the finder answers "what do I pay?", and marks the price in the table ---------- */
 .fees-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 var(--gut)}
@@ -348,7 +341,8 @@ a{color:inherit}
 .finder fieldset{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0}
 .finder legend{padding:0;margin-bottom:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
 .finder label{position:relative;display:inline-flex;cursor:pointer}
-.finder input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.finder input{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:999px;cursor:pointer}
+.finder input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .finder label span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:550;line-height:1.2;transition:background-color var(--fast) linear,color var(--fast) linear,border-color var(--fast) linear}
 .finder label:hover span{border-color:var(--ink)}
 .finder input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -454,19 +448,14 @@ a{color:inherit}
 .spo-terms ul{display:grid;gap:8px;margin:4px 0 0;padding-left:1.2em;color:var(--muted)}
 /* Arrival, in the speakers' motion: the price cards rise one after another (--col); each table row rises as it scrolls
    in, its cells following left to right by 50ms so the row reads across the tiers, and its ticks settle last. */
-.js .spo{opacity:0;transform:translateY(18px);transition:opacity var(--reveal) linear calc(var(--col,0) * 60ms),transform var(--reveal) var(--ease) calc(var(--col,0) * 60ms)}
-.js .spo.in{opacity:1;transform:none}
-.js .spo-table tr>*{--d:calc(var(--c,0) * 50ms);opacity:0;translate:0 14px;transition:opacity 500ms linear var(--d),translate var(--reveal) var(--ease) var(--d),background-color var(--fast) linear}
-.js .spo-table tr.in>*{opacity:1;translate:0 0}
 .spo-table tr>:nth-child(2){--c:1}.spo-table tr>:nth-child(3){--c:2}.spo-table tr>:nth-child(4){--c:3}.spo-table tr>:nth-child(5){--c:4}
-.js .spo-table td.yes::before{scale:.4;opacity:0;transition:scale 420ms cubic-bezier(.3,1.5,.5,1) calc(var(--d) + 180ms),opacity 200ms linear calc(var(--d) + 180ms)}
-.js .spo-table tr.in td.yes::before{scale:1;opacity:1}
 .spo-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin:clamp(28px,4vw,48px) var(--gut) 0;padding:clamp(24px,3.4vw,44px);border-radius:24px;background:var(--blue);color:#fff}
 .spo-cta>div{flex:1 1 300px;min-width:0}
 .spo-cta-title{font-size:clamp(1.45rem,3vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.05}
 .spo-cta-sub{max-width:34em;margin-top:10px;color:#fff}
 .spo-cta .btn-pill.solid{background:#7CCB89;color:var(--navy)}
 .spo-cta .btn-pill.solid:hover{background:#fff}
+.spo-cta :focus-visible{outline-color:#fff}
 .spo-cta .mail-alt{color:#fff}
 
 /* ---------- venue: scroll-expand, after React Bits' ScrollExpand ----------
@@ -509,7 +498,7 @@ a{color:inherit}
 .donate-text{max-width:36em;margin-bottom:clamp(22px,3vw,36px);padding:0 var(--gut);font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500}
 .donate .spo-act{padding:0 var(--gut)}
 .tax-note{max-width:44em;margin:clamp(28px,4vw,44px) var(--gut) 0;padding:clamp(20px,2.6vw,30px);border-radius:16px;background:#D3EBDC;border:1px solid rgba(38,121,74,.22)}
-.tax-title{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:650;letter-spacing:-.02em;color:var(--green)}
+.tax-title{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:650;letter-spacing:-.02em;color:#1E6B40}
 .tax-note p{margin-top:10px;line-height:1.55}
 .tax-note{position:relative;overflow:hidden}
 .tax-mark{display:block;margin-bottom:6px;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--green)}
@@ -708,8 +697,7 @@ main{position:relative;z-index:1;background:var(--paper)}
   .sda.ready .mark .p2{animation-name:sda-p2}
   .sda.ready .mark .p3{animation-name:sda-p3}
   .sda.ready .mark .p4{animation-name:sda-p4}
-  .sda .marquee-track{animation:sda-mq linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-  .sda .marquee,.sda .work-media{overflow:clip}   /* hidden would make each its own scroller, and view() would look at it */
+  .sda .work-media{overflow:clip}   /* hidden would make each its own scroller, and view() would look at it */
   .sda.touch-print .work-media{transform:none}
   .sda .work-media{animation:sda-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   .sda .work-media img{scale:1.14;animation:sda-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
@@ -726,7 +714,6 @@ main{position:relative;z-index:1;background:var(--paper)}
 @keyframes sda-p2{from{translate:0 0;rotate:0deg}to{translate:50px -30px;rotate:15deg}}
 @keyframes sda-p3{from{translate:0 0;rotate:0deg}to{translate:-30px 70px;rotate:10deg}}
 @keyframes sda-p4{from{translate:0 0;rotate:0deg}to{translate:70px -80px;rotate:-25deg}}
-@keyframes sda-mq{from{translate:calc(var(--mc,0px) + 45vh) 0}to{translate:calc(var(--mc,0px) - 45vh) 0}}
 @keyframes sda-grow{from{scale:.82}to{scale:1}}
 @keyframes sda-drift{from{translate:0 -6%}to{translate:0 6%}}
 @keyframes sda-open{from{scale:.88;translate:0 48px}to{scale:1;translate:0 0}}
@@ -739,4 +726,23 @@ main{position:relative;z-index:1;background:var(--paper)}
   .js .sp picture{clip-path:none!important;transition:none!important}
   .work-media{border-radius:999px}
   .work-media img{transform:none}
+}
+
+/* what SBRS membership includes, under the membership fee table */
+.member-incl{margin-top:clamp(16px,2vw,24px);margin-bottom:clamp(16px,2vw,24px);padding:clamp(18px,2.2vw,26px);border-radius:16px;background:var(--card,#fff);border:1px solid var(--line)}
+.member-incl-title{margin:0;font-size:1.05rem;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.member-incl-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.member-incl-list li{position:relative;padding-left:20px;line-height:1.45}
+.member-incl-list li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--green-brand)}
+.member-incl-more{margin-top:12px;font-size:.9rem;font-weight:600}
+.member-incl-more a{color:var(--green);text-underline-offset:3px}
+
+/* phones: every link and control outside running text is at least 44px tall to the finger */
+@media (max-width:600px){
+  .pill{min-height:44px}
+  .finder label span{min-height:44px}
+  .mail-alt,.venue-lines a,.member-incl-more a,.foot-low a{display:inline-block;padding:13px 0;margin:-13px 0}
+  .cols>div{gap:0}
+  .cols a{display:flex;align-items:center;min-height:44px}
+  .foot .mail{min-height:44px}
 }

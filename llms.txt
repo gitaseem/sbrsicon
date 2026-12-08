@@ -24,7 +24,7 @@ The conference brings together scientists, academicians, clinicians, industry le
 1. Sustainable and Functional Materials for Human Health
 2. Engineering Design and Innovation for Healthcare
 3. Advanced Biofabrication Technologies and Biomanufacturing
-4. Next-Generation Implants and Medical Devices
+4. Implants and Medical Devices
 5. Bioinspired Engineering and Biomimetic Technologies
 6. Green Technologies and Circular Healthcare Systems
 7. Smart Biosensing, Wearable Technologies and Point-of-Care Diagnostics

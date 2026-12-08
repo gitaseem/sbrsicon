@@ -1,4 +1,4 @@
-/** Page behaviour: smooth scroll, the section pill and menu, the scroll-reactive marquee, photographs whose blob
+/** Page behaviour: smooth scroll, the section pill and menu, photographs whose blob
  *  settles into an oval as they arrive, the statement that rises in a wave, reveals, questions, and the footer that
  *  is uncovered from under the page. Reduced motion: native scroll, everything in place, nothing moves. */
 (function(){
@@ -16,7 +16,7 @@ var lenis = null;
 // Only for a mouse or trackpad: a finger already scrolls natively and smoothly, and the library would only add work
 // to every touch-scroll frame.
 var TOUCH = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
-// On a touch screen with scroll-driven animations, CSS ties the hero, the mark, the marquee, the photographs and the
+// On a touch screen with scroll-driven animations, CSS ties the hero, the mark, the photographs and the
 // venue to the scroll (styles/agency.css, .sda); the browser runs them off the main thread, so they keep up with the finger.
 var SDA = TOUCH && !RM && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
 if(SDA) document.documentElement.classList.add("sda");
@@ -125,7 +125,7 @@ function countUp(head){
     if(p < 1) requestAnimationFrame(step);
   })(performance.now());
 }
-var REVEAL = ".work, .sec-title, .sp, .spo, .spo-table tr, .members-head, .committee-list li";
+var REVEAL = ".work, .sp, .members-head, .committee-list li";
 if("IntersectionObserver" in window && !RM){
   var rev = new IntersectionObserver(function(es){
     es.forEach(function(e){
@@ -583,20 +583,7 @@ function frame(){
   });
   if(story && story.on) drawStory();
   if(sxParts) drawExpand();
-  // The marquee moves only with the scroll, and is framed on its words: when the band sits at the middle of the
-  // screen, "Conference highlights" is whole and centred; it slides a little either side as the band passes.
-  if(track){
-    var tr = track.parentNode.getBoundingClientRect();
-    if(tr.bottom > 0 && tr.top < vh){
-      var fromMid = (tr.top + tr.height / 2) - vh / 2;
-      if(marqueeC == null){ var word = track.children[2]; marqueeC = window.innerWidth / 2 - (word.offsetLeft + word.offsetWidth / 2); }
-      var centred = marqueeC;
-      if(SDA){ if(track._mc !== centred){ track._mc = centred; track.style.setProperty("--mc", centred.toFixed(1) + "px"); } return; }
-      track.style.transform = "translate3d(" + (centred + fromMid * 0.5).toFixed(1) + "px,0,0)";
-    }
-  }
 }
-var track = $(".marquee .marquee-track"), marqueeC = null;
 
 /* ---------- the mark: pieces shy away from the cursor, can be dragged, burst on a click, and spring home ---------- */
 var markEl = $(".mark"), hint = $(".mark-hint"), heroEl = $(".hero");
@@ -710,14 +697,13 @@ window.addEventListener("scroll", onScroll, { passive: true });
 // The story is laid out again only when the width changes, or the height by more than a phone's address bar.
 var lastW = window.innerWidth, lastH = window.innerHeight;
 window.addEventListener("resize", function(){
-  marqueeC = null;
   footer();
   if(window.innerWidth !== lastW || Math.abs(window.innerHeight - lastH) > 120){ lastW = window.innerWidth; lastH = window.innerHeight; layoutStory(); }
   if(!RM) frame();
 }, { passive: true });
 layoutStory();
 footer(); footLabel(); if(!RM) frame();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ marqueeC = null; footer(); layoutStory(); if(!RM) frame(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ footer(); layoutStory(); if(!RM) frame(); });
 window.addEventListener("load", footer);
 
 // the hero enters once the fonts are in, so its lines rise in their own shapes
