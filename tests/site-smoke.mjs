@@ -54,7 +54,7 @@ try {
     dates: document.querySelectorAll('.tl-item').length,
     tables: document.querySelectorAll('.tbl').length,
     tiers: document.querySelectorAll('.spo').length,
-    members: document.querySelectorAll('.committee-list li').length,
+    members: document.querySelectorAll('.committee-list li:not(.dup)').length,
     lede: document.querySelector('.about-lede').textContent.slice(0, 60),
     theme: (document.querySelector('#statement .vh') || document.getElementById('statement')).textContent,
     lenis: typeof window.Lenis,
@@ -70,7 +70,7 @@ try {
   assert.equal(parts.lede, 'The Sustainable Biomanufacturers & Research Society (SBRS) i', 'the introduction is the given text');
   assert.equal(parts.theme, 'Advanced Materials Meet Intelligent Design and Sustainable Healthcare Innovation');
   assert.equal(parts.objectives, 5); assert.equal(parts.roles, 12); assert.equal(parts.dates, 7);
-  assert.equal(parts.tables, 2); assert.equal(parts.tiers, 4); assert.equal(parts.members, 49);
+  assert.equal(parts.tables, 2); assert.equal(parts.tiers, 4); assert.equal(parts.members, 55);
 
   // the mark: a dragged piece follows the pointer, and springs home once let go
   const pc = await evaluate(`(() => { const r = document.querySelector('.mark .p4').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);

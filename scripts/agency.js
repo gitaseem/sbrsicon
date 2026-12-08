@@ -61,7 +61,7 @@ var labelled = $$("main [data-label]");
 /* ---------- reveals ----------
  * One motion, used sparingly: a section title rises once through a mask, the same way the hero title enters, and
  * the highlight rows bring in their text beside the photograph. Everything else is simply there, readable at once. */
-$$(".sec-title").forEach(function(t){
+$$(".sec-title, .members-title").forEach(function(t){
   var s = document.createElement("span"); s.className = "st";
   while(t.firstChild) s.appendChild(t.firstChild);
   t.appendChild(s);
@@ -73,12 +73,73 @@ $$(".sp-grid").forEach(function(grid){
 });
 // the sponsorship price cards follow each other the same way
 $$(".spo").forEach(function(c, i){ c.style.setProperty("--col", i); });
-var REVEAL = ".work, .sec-title, .sp, .spo, .spo-table tr";
+/* ---------- committee: each group runs as an endless row of cards ----------
+ * The cards are cloned once (hidden from screen readers) so the row loops seamlessly; alternate rows run the other
+ * way. A row pauses under the pointer, while touched and when off screen; "See all members" stops the rows and lays
+ * every card out in a grid. With reduced motion the grid is all there is. */
+var committee = $("#committee");
+if(committee && !RM){
+  committee.classList.add("rolling");
+  var rowIO = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ e.target.classList.toggle("idle", !e.isIntersecting); });
+  }) : null;
+  $$(".members", committee).forEach(function(group, g){
+    var list = $(".committee-list", group), row = document.createElement("div");
+    row.className = "mq-row" + (g % 2 ? " rev" : "");
+    list.parentNode.insertBefore(row, list); row.appendChild(list);
+    var items = $$("li", list);
+    items.forEach(function(li){ var c = li.cloneNode(true); c.classList.add("dup"); c.setAttribute("aria-hidden", "true"); list.appendChild(c); });
+    list.style.setProperty("--dur", (items.length * 5) + "s");
+    var release;
+    row.addEventListener("pointerdown", function(){ clearTimeout(release); row.classList.add("held"); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){
+      row.addEventListener(t, function(){ clearTimeout(release); release = setTimeout(function(){ row.classList.remove("held"); }, 1200); });
+    });
+    if(rowIO) rowIO.observe(row);
+  });
+  var all = document.createElement("p"); all.className = "members-all";
+  all.innerHTML = '<button type="button" class="btn-pill line" aria-pressed="false">See all members</button>';
+  committee.appendChild(all);
+  var allBtn = all.firstChild;
+  allBtn.addEventListener("click", function(){
+    var grid = committee.classList.toggle("show-all");
+    allBtn.setAttribute("aria-pressed", grid ? "true" : "false");
+    allBtn.textContent = grid ? "Show as moving rows" : "See all members";
+    if(lenis && lenis.resize) lenis.resize();
+  });
+}
+// committee cards keep their column, so each row of cards arrives left to right
+$$(".committee-list").forEach(function(list){
+  var cols = getComputedStyle(list).gridTemplateColumns.split(" ").length || 1;
+  $$("li", list).forEach(function(li, i){ li.style.setProperty("--col", i % cols); });
+});
+// a committee's count runs up from zero as its title arrives
+function countUp(head){
+  var n = $(".members-n", head), m = n && n.textContent.match(/^(\d+)(.*)$/);
+  if(!m) return;
+  var to = +m[1], rest = m[2], t0 = null;
+  (function step(t){
+    if(t0 === null) t0 = t;
+    var p = Math.min(1, (t - t0) / 900);
+    n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + rest;
+    if(p < 1) requestAnimationFrame(step);
+  })(performance.now());
+}
+var REVEAL = ".work, .sec-title, .sp, .spo, .spo-table tr, .members-head, .committee-list li";
 if("IntersectionObserver" in window && !RM){
   var rev = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rev.unobserve(e.target); } });
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in"); rev.unobserve(e.target);
+      if(e.target.classList.contains("members-head")){
+        countUp(e.target);
+        // a moving row arrives whole: its cards (clones too) come in one after another from the leading edge
+        var row = e.target.nextElementSibling;
+        if(row && row.classList.contains("mq-row")) $$("li", row).forEach(function(li, i){ li.style.setProperty("--col", Math.min(i, 8)); li.classList.add("in"); });
+      }
+    });
   }, { rootMargin: "0px 0px -8% 0px" });
-  $$(REVEAL).forEach(function(el){ rev.observe(el); });
+  $$(REVEAL).forEach(function(el){ if(!el.closest(".mq-row")) rev.observe(el); });
   // focus never lands on something still hidden
   document.addEventListener("focusin", function(e){ var el = e.target.closest(REVEAL); if(el) el.classList.add("in"); });
 } else {

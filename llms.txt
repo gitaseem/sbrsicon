@@ -6,8 +6,8 @@ The conference brings together scientists, academicians, clinicians, industry le
 
 ## Key dates
 
-- Abstract submission: 1 January 2027 to 15 April 2027
-- Acceptance notification: 30 April 2027
+- Abstract submission: 1 January 2027 to 31 March 2027
+- Acceptance notification: 15 April 2027
 - Early bird registration: 1 May 2027 to 31 August 2027
 - Registration ends: 31 October 2027
 - Conference: 14–16 December 2027
@@ -43,6 +43,7 @@ Diamond ₹5,00,000 / $6,000; Platinum ₹3,00,000 / $4,000; Gold ₹2,00,000 / 
 - [Tracks](https://sbrs-icon-2027.onrender.com/#tracks)
 - [Speakers](https://sbrs-icon-2027.onrender.com/#speakers)
 - [Important dates](https://sbrs-icon-2027.onrender.com/#dates)
+- [Conference flyer (PDF)](https://sbrs-icon-2027.onrender.com/assets/flyer/sbrs-icon-2027-flyer.pdf)
 - [Registration fees](https://sbrs-icon-2027.onrender.com/#fees)
 - [Sponsorship](https://sbrs-icon-2027.onrender.com/#sponsors)
 - [Venue](https://sbrs-icon-2027.onrender.com/#venue)

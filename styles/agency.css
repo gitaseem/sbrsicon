@@ -179,7 +179,7 @@ a{color:inherit}
 .work-text p{max-width:26em}
 .work.flip .work-text p{margin-left:auto}
 .work-n{display:inline-block;margin-bottom:14px;padding:4px 10px;border:0;border-radius:999px;background:var(--ice);font-size:.78rem;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
-.work-text h3{font-size:clamp(1.9rem,3.2vw,3.4rem);font-weight:650;line-height:1;letter-spacing:-.035em;hyphens:auto}
+.work-text h3{font-size:clamp(1.9rem,3.2vw,3.4rem);font-weight:650;line-height:1;letter-spacing:-.035em;hyphens:auto;text-wrap:balance}
 .work-text h3 .hl{display:block;color:var(--green)}
 .work-text p{margin-top:16px;font-size:1rem;color:var(--muted)}
 .js .work-text>*{opacity:0;transform:translateY(16px);transition:opacity var(--reveal) linear,transform var(--reveal) var(--ease)}
@@ -310,6 +310,16 @@ a{color:inherit}
 .tl-name{color:var(--muted)}
 .tl-item:last-child{background:var(--blue);color:#fff;border-bottom-color:var(--blue)}
 .tl-item:last-child .tl-name,.tl-item:last-child .tl-date small{color:#fff}
+/* downloadable flyer under the timeline */
+.flyer{display:grid;grid-template-columns:clamp(120px,16vw,200px) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin:clamp(36px,5vw,64px) var(--gut) 0}
+.flyer-thumb img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(11,31,68,.12),0 14px 32px -12px rgba(11,31,68,.35);transform:rotate(-2deg);transition:transform var(--fast) var(--ease)}
+.flyer:hover .flyer-thumb img{transform:rotate(0) translateY(-2px)}
+.flyer-title{margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.flyer-note{margin:10px 0 0;max-width:46ch;color:var(--muted);font-size:1rem;line-height:1.5}
+.flyer-act{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.flyer-size{font-weight:500;opacity:.75}
+@media (max-width:600px){.flyer{grid-template-columns:96px minmax(0,1fr);align-items:start}.flyer-act .btn-pill{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.flyer-thumb img{transition:none}}
 
 /* ---------- the one entrance used below the hero: a section title rises through a mask, like the hero title ---------- */
 .js .sec-title .st{display:inline-block;transform:translateY(110%);transition:transform var(--reveal) var(--ease)}
@@ -526,6 +536,37 @@ a{color:inherit}
 .committee-list .who{font-size:.8rem;font-weight:650;color:var(--green)}
 .committee-list .aff{font-size:.88rem;color:var(--muted);line-height:1.35}
 @media (max-width:600px){.committee-list{gap:8px}.committee-list li{gap:12px;padding:12px 14px}.committee-list .mono{width:36px;height:36px;font-size:.75rem}}
+/* committee motion: a group's title rises through a mask, its rule draws across in green and settles to grey, the
+   count runs up (agency.js), then the cards arrive a row at a time and each monogram pops in after its card */
+.members-head{position:relative}
+.js .members-head{border-bottom-color:transparent}
+.js .members-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--ease) .1s,background-color .8s linear 1.2s}
+.js .members-head.in::after{transform:none;background:var(--line)}
+.js .members-title{overflow:hidden;padding-bottom:.08em}
+.js .members-title .st{display:inline-block;translate:0 110%;transition:translate var(--reveal) var(--ease)}
+.js .members-head.in .members-title .st{translate:none}
+.js .members-n{opacity:0;transition:opacity .4s linear .25s}
+.js .members-head.in .members-n{opacity:1}
+.js .committee-list li{--d:calc(var(--col,0) * 70ms);opacity:0;translate:0 22px;transition:opacity var(--reveal) linear var(--d),translate var(--reveal) var(--ease) var(--d),transform var(--fast) var(--ease),border-color var(--fast) linear,box-shadow var(--fast) linear}
+.js .committee-list li.in{opacity:1;translate:none}
+.js .committee-list .mono{scale:.35;opacity:0;transition:scale 650ms cubic-bezier(.34,1.56,.64,1) calc(var(--d) + 200ms),opacity 250ms linear calc(var(--d) + 200ms),transform var(--fast) var(--ease)}
+.js .committee-list li.in .mono{scale:1;opacity:1}
+.committee-list li:hover .mono{transform:rotate(-8deg) scale(1.08)}
+/* moving rows (agency.js adds .rolling): each group's cards run as an endless row, alternate rows the other way;
+   a row pauses under the pointer, while touched and off screen. "See all members" (.show-all) returns the grid. */
+.rolling .mq-row{margin:0 calc(var(--gut) * -1);padding:6px 0 10px;overflow:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rolling .mq-row .committee-list{display:flex;width:max-content;gap:0;animation:mq-roll var(--dur,60s) linear infinite}
+.rolling .mq-row.rev .committee-list{animation-direction:reverse}
+.rolling .mq-row .committee-list li{flex:none;width:clamp(250px,24vw,310px);margin-right:10px}
+.rolling .mq-row:hover .committee-list,.rolling .mq-row:focus-within .committee-list,.rolling .mq-row.held .committee-list,.rolling .mq-row.idle .committee-list{animation-play-state:paused}
+@keyframes mq-roll{to{translate:-50% 0}}
+.js .rolling .mq-row .committee-list li{--d:calc(var(--col,0) * 60ms)}
+.members-all{display:flex;justify-content:center;margin-top:clamp(36px,5vw,60px);padding:0 var(--gut)}
+.rolling.show-all .mq-row{margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.rolling.show-all .mq-row .committee-list{display:grid;width:auto;animation:none;gap:10px}
+.rolling.show-all .mq-row .committee-list li{width:auto;margin:0}
+.rolling.show-all .committee-list li.dup{display:none}
+@media (max-width:600px){.rolling .mq-row .committee-list li{width:250px;margin-right:8px}}
 /* sponsors of the conference, near the end of the page: a placeholder until they confirm */
 .partners{padding:clamp(50px,8vw,110px) var(--gut);border-top:1px solid var(--line)}
 .partners-in{padding:clamp(28px,4vw,52px);border:1.5px dashed rgba(11,31,68,.22);border-radius:24px;text-align:center}
@@ -533,7 +574,7 @@ a{color:inherit}
 .partners-soon{margin-top:14px;font-size:clamp(2rem,5vw,4rem);font-weight:650;letter-spacing:-.04em;line-height:1;color:var(--green)}
 .partners-note{max-width:34em;margin:16px auto 0;color:var(--muted)}
 .partners-note a{color:var(--blue);font-weight:600;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.committee-list li{transition:none}.committee-list li:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.committee-list li,.js .committee-list li,.js .committee-list .mono,.js .members-head::after,.js .members-title .st,.js .members-n{transition:none}.committee-list li:hover,.committee-list li:hover .mono{transform:none}}
 
 /* ---------- speakers ---------- */
 .speakers{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
