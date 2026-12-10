@@ -65,7 +65,7 @@ try {
   })`);
   assert.equal(parts.styles, 1, 'one stylesheet');
   assert.equal(parts.scripts, 6, 'lenis, config, countries, forms, the cell field and the page script');
-  assert.deepEqual(parts.sections, ['hero', 'flyer-band', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'dates', 'fees', 'sponsors', 'donate', 'venue', 'stay', 'committee', 'partners']);
+  assert.deepEqual(parts.sections, ['hero', 'flyer-band', 'orgs', 'about', 'highlights', 'tracks', 'speakers', 'partners', 'partners', 'dates', 'fees', 'sponsors', 'donate', 'venue', 'stay', 'explore', 'committee', 'partners']);
   // the professor's content, as on the main site
   assert.equal(parts.lede, 'The Sustainable Biomanufacturers & Research Society (SBRS) i', 'the introduction is the given text');
   assert.equal(parts.theme, 'Advanced Materials Meet Intelligent Design and Sustainable Healthcare Innovation');
@@ -83,7 +83,7 @@ try {
   const home = await evaluate(`document.querySelector('.mark .p4').style.transform`);
   assert.match(dragged, /translate\(-\d/, 'a dragged piece follows the pointer');
   assert.match(home, /translate\(-?0(\.0+)?px,\s*-?0(\.0+)?px\) rotate\(-?0(\.0+)?deg\)/, 'and springs home');
-  assert.equal(parts.works, 4); assert.equal(parts.tracks, 11); assert.equal(parts.speakers, 27, '21 speakers and 6 committee portraits');
+  assert.equal(parts.works, 4); assert.equal(parts.tracks, 11); assert.equal(parts.speakers, 29, '21 speakers and 8 committee portraits');
   assert.equal(parts.opens, 8, 'eight buttons open a form');
 
   // a track row opens the abstract form with that track chosen

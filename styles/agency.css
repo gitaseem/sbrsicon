@@ -519,6 +519,37 @@ a{color:inherit}
 .stay-title{margin-bottom:8px;font-size:1.15rem;font-weight:650}
 .stay-list p{color:var(--muted)}
 .stay .spo-act{padding:0 var(--gut)}
+/* hotels and places: photo cards in a grid */
+.stay-sub{margin:clamp(28px,4vw,48px) 0 14px;padding:0 var(--gut);font-size:1.05rem;font-weight:650;color:var(--muted)}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);padding:0 var(--gut);list-style:none}
+.card-grid>li{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
+.card-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#E6E3DA}
+.card-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card-txt{display:grid;align-content:start;gap:6px;padding:16px 18px 20px}
+.card-txt>*{margin:0}
+.card-dist{font-size:.8rem;font-weight:700;color:var(--green)}
+.card-name{font-size:1.12rem;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+.card-name a{color:inherit;text-decoration:none}
+.card-name a:hover{text-decoration:underline;text-underline-offset:3px}
+.card-addr{font-size:.9rem;font-weight:550;color:var(--ink)}
+.card-note{font-size:.92rem;line-height:1.45;color:var(--muted)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card-grid>li:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,31,68,.08)}
+  .card-grid>li:hover .card-ph img{transform:scale(1.03)}
+}
+.other-hotels{display:grid;gap:0;margin:0 var(--gut);padding:0;list-style:none;border-top:1px solid var(--line)}
+.other-hotels li{display:grid;grid-template-columns:minmax(200px,22rem) 1fr;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.other-hotels a{font-weight:650;color:var(--ink);text-underline-offset:3px}
+.other-hotels span{color:var(--muted)}
+.stay-more{margin:18px 0 clamp(22px,3vw,36px);padding:0 var(--gut);color:var(--muted)}
+.explore{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
+.place-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(22px,3vw,36px)}
+.explore-src{margin-top:18px;padding:0 var(--gut);font-size:.85rem;color:var(--muted)}
+.explore-src a{color:inherit;text-underline-offset:3px}
+.soon-sec+.soon-sec{padding-top:0;border-top:0}
+@media (max-width:1100px){.place-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.card-grid,.place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.other-hotels li{grid-template-columns:1fr}}
+@media (max-width:600px){.card-grid,.place-grid{grid-template-columns:1fr}.other-hotels a{display:inline-block;padding:12px 0;margin:-12px 0}.explore-src a{display:inline-block;padding:12px 0;margin:-12px 0}}
 
 /* ---------- committee ---------- */
 .committee{padding:clamp(50px,9vw,130px) 0 clamp(70px,10vw,150px);border-top:1px solid var(--line)}
