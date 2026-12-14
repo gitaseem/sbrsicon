@@ -467,7 +467,7 @@ if(sx){
  * Uses the `translate` property, so the load entrance (on `transform`) is untouched. Off under reduced motion. */
 var heroParts = RM ? null : {
   lines: $$(".hero-title .line"),
-  above: $$(".hero-chips, .hero-kicker"),
+  above: $$(".hero-chips, .hero-kicker, .mtag"),
   below: $$(".hero-cta")
 };
 var LINE_SHIFT = [-0.05, 0.08, -0.11];     // fraction of the screen width each line travels by the end

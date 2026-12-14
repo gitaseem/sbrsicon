@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://sbrs-icon-2027.onrender.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SBRS ICON 2027: Sustainable materials, design and biomanufacturing for human health. 14–16 December 2027, PDPM IIITDM Jabalpur.">
+<meta property="og:image:alt" content="SBRS ICON 2027: Sustainable Materials, Design and Biomanufacturing for Human Health. 14–16 December 2027, PDPM IIITDM Jabalpur.">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SBRS ICON 2027 · Sustainable Materials, Design and Biomanufacturing for Human Health">
@@ -156,9 +156,10 @@
     <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="menuPanel">
       <span class="menu-label" id="menuLabel">Home</span><span class="plus" aria-hidden="true"></span><span class="vh">Menu</span>
     </button>
-    <nav class="menu-panel" id="menuPanel" aria-label="Sections" hidden>
+    <nav class="menu-panel" id="menuPanel" aria-label="Sections" data-lenis-prevent hidden>
       <a href="#top">Home</a>
       <a href="#about">About</a>
+      <a href="#about-sbrs">About SBRS</a>
       <a href="#highlights">Highlights</a>
       <a href="#tracks">Tracks</a>
       <a href="#speakers">Speakers</a>
@@ -185,20 +186,35 @@
 
 <section class="hero" id="top" data-label="Home">
   <canvas class="cells" id="cells" aria-hidden="true"></canvas>
-  <!-- The SBRS mark, its four swoosh pieces in flat brand colours: they settle into the mark on load and part a little as the page scrolls. -->
+  <!-- The SBRS mark, its four pieces filled with photographs in their brand colours, one for each part of the title:
+       green, materials (electrospun nanofibres); navy, design (hip implants); light blue, biomanufacturing (a bioprinter);
+       blue, human health (a hip replacement X-ray). They settle into the mark on load and part a little as the page scrolls. -->
   <svg class="mark" viewBox="-35 0 236 236" aria-hidden="true" focusable="false">
-    <path class="pc p1" fill="#5DA3EF" d="M65.4426 82C18.1026 84.47 -17.5954 132.66 9.19531 173.5C25.1953 120 82.6925 124 91.3126 118.99C85.5826 115.31 62.2726 103.33 65.4426 82Z"/>
-    <path class="pc p2" fill="#033280" d="M151.696 119.5C151.696 129.033 145.917 137.256 137.581 141C137.581 141 111.715 130.628 94.6953 123.5C86.6953 120.15 86.1953 121 72.6931 114.5C59.191 108 56.0601 85.8444 69.5127 75L109.769 88.5357C124.994 94.226 146.794 99.3304 151.696 119.5Z"/>
-    <path class="pc p3" fill="#0566F2" d="M152.173 129.23C151.403 209.13 44.195 184.5 6.84336 235.09C1.96336 142.22 119.125 165.27 151.695 120C152.165 123.01 152.173 126.09 152.173 129.23Z"/>
-    <path class="pc p4" fill="#38A965" d="M166.092 7.94C165.462 70.91 109.012 55.61 72.3116 79.61C67.1316 83 63.8716 87.23 60.8216 93.52C57.1816 13.61 133.212 45.91 165.562 0C165.912 2.59 166.122 5.24 166.092 7.94Z"/>
+    <defs>
+      <pattern id="ph-design" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="assets/hero/design.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>
+      <pattern id="ph-bio" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="assets/hero/biomanufacturing.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>
+      <pattern id="ph-health" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="assets/hero/health.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>
+      <pattern id="ph-materials" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="assets/hero/materials.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>
+    </defs>
+    <path class="pc p1" fill="url(#ph-bio) #5DA3EF" d="M65.4426 82C18.1026 84.47 -17.5954 132.66 9.19531 173.5C25.1953 120 82.6925 124 91.3126 118.99C85.5826 115.31 62.2726 103.33 65.4426 82Z"/>
+    <path class="pc p2" fill="url(#ph-design) #033280" d="M151.696 119.5C151.696 129.033 145.917 137.256 137.581 141C137.581 141 111.715 130.628 94.6953 123.5C86.6953 120.15 86.1953 121 72.6931 114.5C59.191 108 56.0601 85.8444 69.5127 75L109.769 88.5357C124.994 94.226 146.794 99.3304 151.696 119.5Z"/>
+    <path class="pc p3" fill="url(#ph-health) #0566F2" d="M152.173 129.23C151.403 209.13 44.195 184.5 6.84336 235.09C1.96336 142.22 119.125 165.27 151.695 120C152.165 123.01 152.173 126.09 152.173 129.23Z"/>
+    <path class="pc p4" fill="url(#ph-materials) #38A965" d="M166.092 7.94C165.462 70.91 109.012 55.61 72.3116 79.61C67.1316 83 63.8716 87.23 60.8216 93.52C57.1816 13.61 133.212 45.91 165.562 0C165.912 2.59 166.122 5.24 166.092 7.94Z"/>
   </svg>
+  <!-- Each piece of the mark named: the four parts of the title. -->
+  <ul class="mark-tags" aria-hidden="true">
+    <li class="mtag l" style="--x:74;--y:26;--c:#38A965"><i></i>Sustainable materials</li>
+    <li class="mtag l" style="--x:54;--y:84;--c:#033280"><i></i>Design</li>
+    <li class="mtag l" style="--x:2;--y:128;--c:#5DA3EF"><i></i>Biomanufacturing</li>
+    <li class="mtag l" style="--x:6;--y:224;--c:#0566F2"><i></i>Human health</li>
+  </ul>
   <div class="hero-in">
     <p class="hero-chips"><span class="date">14&ndash;16 December 2027</span><span>PDPM IIITDM Jabalpur, Madhya Pradesh, India</span></p>
     <p class="hero-kicker">1st Sustainable Biomanufacturers and Research Society (SBRS) International Conference on</p>
     <h1 class="hero-title">
-      <span class="line"><span>Sustainable materials,</span></span>
-      <span class="line"><span>design and biomanufacturing</span></span>
-      <span class="line accent"><span>for human health.</span></span>
+      <span class="line"><span>Sustainable Materials,</span></span>
+      <span class="line"><span>Design And Biomanufacturing</span></span>
+      <span class="line accent"><span>For Human Health</span></span>
     </h1>
     <p class="hero-cta">
       <a class="btn-pill solid" href="#register" data-open="register">Register</a>
@@ -216,7 +232,7 @@
     <picture class="flyer-thumb"><source srcset="assets/flyer/flyer-thumb.webp" type="image/webp"><img src="assets/flyer/flyer-thumb.jpg" width="480" height="679" alt="The SBRS ICON 2027 conference flyer." loading="lazy" decoding="async"></picture>
     <div class="flyer-txt">
       <h2 class="flyer-title" id="h-flyer">Conference flyer</h2>
-      <p class="flyer-note">The A4 poster with the tracks, speakers and important dates. Print it or share it with colleagues.</p>
+      <p class="flyer-note">The flyer with the tracks, speakers and important dates. Print it or share it with colleagues</p>
     </div>
     <p class="flyer-act"><a class="btn-pill solid" href="assets/flyer/sbrs-icon-2027-flyer.pdf" download>Download PDF <span class="flyer-size">1.6 MB</span></a><a class="btn-pill line" href="assets/flyer/sbrs-icon-2027-flyer.jpg" download>Image JPG <span class="flyer-size">1.3 MB</span></a></p>
   </div>
@@ -263,6 +279,30 @@
           <li>Advance technologies that benefit both people and the planet</li>
         </ol>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-sbrs" id="about-sbrs" data-label="About SBRS" aria-labelledby="h-sbrs">
+  <h2 class="sec-title" id="h-sbrs">About SBRS</h2>
+  <div class="sbrs-grid">
+    <div class="sbrs-intro">
+      <p class="sbrs-lede">The Sustainable Biomanufacturers and Research Society (SBRS) is a non-profit organization dedicated to shaping a future where healthcare innovation and environmental sustainability advance together.</p>
+      <p class="sbrs-body">SBRS promotes research and product-oriented innovation at the intersection of sustainable biomaterials, advanced biomanufacturing, regenerative medicine, medical device engineering and digital health, while emphasizing eco-friendly and energy-efficient manufacturing to build smarter, greener and more resilient medical technologies for next-generation healthcare.</p>
+      <p class="sbrs-cta"><a class="btn-pill solid" href="https://www.sbrs.site/membership" rel="noopener">Join SBRS</a><a class="btn-pill line" href="https://www.sbrs.site" rel="noopener">Visit sbrs.site</a></p>
+    </div>
+    <div class="sbrs-focus">
+      <h3 class="sub">Key areas of focus</h3>
+      <ol class="sbrs-areas">
+        <li><b>Sustainable biomaterials</b><span>Biodegradable polymers and bio-based composites for implants, from renewable or waste-derived sources</span></li>
+        <li><b>Multimaterial additive manufacturing</b><span>3D and 4D bioprinting of hard and soft biomaterials, stimuli-responsive and drug-eluting implants</span></li>
+        <li><b>Green biomanufacturing</b><span>Less material waste and energy, closed-loop recycling and eco-design lifecycle assessment</span></li>
+        <li><b>Biofabrication for tissue engineering</b><span>Skin grafts, bone scaffolds, vascular tissues and cell-laden hydrogels</span></li>
+        <li><b>Advanced drug delivery</b><span>Bioprinted reservoirs, smart biodegradable carriers and built-in biosensors</span></li>
+        <li><b>AI and digital health</b><span>AI-driven design, automated manufacturing and quality control, digital twins</span></li>
+        <li><b>Environmental and societal impact</b><span>Less biomedical waste, affordable solutions for low-resource settings, ESG and SDG compliance</span></li>
+        <li><b>Translation and industry partnership</b><span>Academia, industry and healthcare together, clinical validation and regulatory readiness</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -624,7 +664,7 @@
 <!-- Around Jabalpur: places and descriptions from the Jabalpur district administration, https://jabalpur.nic.in/en/tourist-places/ -->
 <section class="explore" id="explore" data-label="Around Jabalpur" aria-labelledby="h-explore">
   <h2 class="sec-title" id="h-explore">Around Jabalpur</h2>
-  <p class="stay-intro">Jabalpur sits on the Narmada. A few places to see before or after the conference, with distances by road from the venue.</p>
+  <p class="stay-intro">Jabalpur sits on the Narmada. Places to see before or after the conference, from sights around the city to the tiger reserves of Kanha, Bandhavgarh and Pench and the source of the Narmada at Amarkantak, with distances by road from the venue.</p>
   <ul class="card-grid place-grid">
     <li class="place"><picture class="card-ph"><source srcset="assets/explore/dumna.webp" type="image/webp"><img src="assets/explore/dumna.jpg" alt="The entrance gate of Dumna Nature Reserve Park." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 3&nbsp;km</p><h3 class="card-name">Dumna Nature Reserve Park</h3><p class="card-note">A 1,058-hectare reserve of forest and water next to the campus, home to chital, wild boar, porcupines and many birds, with boating at Khandari Dam.</p></div></li>
     <li class="place"><picture class="card-ph"><source srcset="assets/explore/kachnar.webp" type="image/webp"><img src="assets/explore/kachnar.jpg" alt="The large white statue of Lord Shiva at Kachnar City." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 18&nbsp;km</p><h3 class="card-name">Kachnar City Shiv Temple</h3><p class="card-note">A 76-foot statue of Lord Shiva under the open sky, open to visitors since 2006, above a cavern with replicas of the Jyotirlingas.</p></div></li>
@@ -633,8 +673,12 @@
     <li class="place"><picture class="card-ph"><source srcset="assets/explore/dhuandhar.webp" type="image/webp"><img src="assets/explore/dhuandhar.jpg" alt="The Narmada falling over the rocks at Dhuandhar, throwing up spray." loading="lazy" decoding="async" width="520" height="390"></picture><div class="card-txt"><p class="card-dist">About 35&nbsp;km</p><h3 class="card-name">Bhedaghat and Dhuandhar Falls</h3><p class="card-note">The Narmada narrows through the Marble Rocks and plunges in the Dhuandhar, the smoke cascade, whose roar is heard from far away.</p></div></li>
     <li class="place"><picture class="card-ph"><source srcset="assets/explore/bargi.webp" type="image/webp"><img src="assets/explore/bargi.jpg" alt="Water released through the gates of Bargi Dam at sunset." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 45&nbsp;km</p><h3 class="card-name">Bargi Dam</h3><p class="card-note">One of the major dams on the Narmada, with an MP Tourism resort, boat rides and water scooters, and birds around the reservoir.</p></div></li>
     <li class="place"><picture class="card-ph"><source srcset="assets/explore/varah.webp" type="image/webp"><img src="assets/explore/varah.jpg" alt="The stone boar idol of Vishnu Varah at the Majholi temple." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 50&nbsp;km</p><h3 class="card-name">Vishnu Varah Temple, Majholi</h3><p class="card-note">A temple of the 11th century, rebuilt in the 17th and 18th centuries, with ancient idols set into its walls.</p></div></li>
+    <li class="place"><picture class="card-ph"><source srcset="assets/explore/kanha.webp" type="image/webp"><img src="assets/explore/kanha.jpg" alt="A herd of barasingha, swamp deer, grazing by a pool in Kanha." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 155&nbsp;km</p><h3 class="card-name">Kanha National Park</h3><p class="card-note">One of the largest tiger reserves in India, in the Maikal hills of Mandla and Balaghat. Its meadows are home to the hard-ground barasingha, the state animal, brought back from the edge of extinction.</p></div></li>
+    <li class="place"><picture class="card-ph"><source srcset="assets/explore/bandhavgarh.webp" type="image/webp"><img src="assets/explore/bandhavgarh.jpg" alt="A Bengal tiger walking through dry leaves in Bandhavgarh." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 160&nbsp;km</p><h3 class="card-name">Bandhavgarh National Park</h3><p class="card-note">A compact reserve in Umaria with one of the highest densities of Bengal tigers in India, spread below the hilltop Bandhavgarh Fort.</p></div></li>
+    <li class="place"><picture class="card-ph"><source srcset="assets/explore/pench.webp" type="image/webp"><img src="assets/explore/pench.jpg" alt="A dhole, the Indian wild dog, walking along a forest track in Pench." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 210&nbsp;km</p><h3 class="card-name">Pench National Park</h3><p class="card-note">Teak forest along the Pench river in Seoni, the country of Rudyard Kipling&rsquo;s The Jungle Book, with tigers, leopards and packs of dhole.</p></div></li>
+    <li class="place"><picture class="card-ph"><source srcset="assets/explore/amarkantak.webp" type="image/webp"><img src="assets/explore/amarkantak.jpg" alt="White temple spires at the Narmada Udgam complex in Amarkantak." loading="lazy" decoding="async" width="800" height="600"></picture><div class="card-txt"><p class="card-dist">About 220&nbsp;km</p><h3 class="card-name">Amarkantak</h3><p class="card-note">A hill town in the Maikal range where the Narmada rises, with the Narmada Udgam temple and temples of the Kalachuri period from the 11th century.</p></div></li>
   </ul>
-  <p class="explore-src">Places, descriptions and photographs: <a href="https://jabalpur.nic.in/en/tourist-places/" target="_blank" rel="noopener">Jabalpur district administration</a>.</p>
+  <p class="explore-src">Nearby places, descriptions and photographs: <a href="https://jabalpur.nic.in/en/tourist-places/" target="_blank" rel="noopener">Jabalpur district administration</a>. Kanha, Bandhavgarh, Pench and Amarkantak, photographs: <a href="https://commons.wikimedia.org/wiki/File:Barasinghas_in_Kanha_National_Park_01.jpg" target="_blank" rel="noopener">Bernard Gagnon</a> (Kanha, Bandhavgarh; CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Dhole_Stroll_at_Pench_National_Park,_India.jpg" target="_blank" rel="noopener">Rohit Sharma</a> (Pench; CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:0010522_Narmada_Mandir_Complex,_Amarkantak_019.jpg" target="_blank" rel="noopener">Ms Sarah Welch</a> (Amarkantak; CC0), all cropped. Distances by road from the venue, to the main park gates.</p>
 </section>
 
 <section class="committee" id="committee" data-label="Committee" aria-labelledby="h-com">
@@ -761,7 +805,7 @@
     <div class="foot-low">
       <span>Organized by SBRS and PDPM IIITDM Jabalpur, in association with IIT Madras</span>
       <span>&copy; 2027 SBRS</span>
-      <span class="credits">Highlight photographs courtesy of <a href="https://nextbiginnovationlabs.com/" rel="noopener">Next Big Innovation Labs</a></span>
+      <span class="credits">Highlight photographs courtesy of <a href="https://nextbiginnovationlabs.com/" rel="noopener">Next Big Innovation Labs</a>. Photographs in the SBRS mark, recoloured: <a href="https://commons.wikimedia.org/wiki/File:Electrospun_polymer_nanofibers_with_bead-fiber_morphology.jpg" rel="noopener">Farizat Aidyn</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Hip_prostheses_on_display_in_London_Science_Museum_2022.jpg" rel="noopener">FE2656BA</a> (CC BY-SA 4.0), <a href="https://www.flickr.com/photos/armymedicine/14441713519/" rel="noopener">Army Medicine</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hip_replacement_Image_3684-PH.jpg" rel="noopener">NIH</a> (public domain)</span>
     </div>
   </div>
 </footer>

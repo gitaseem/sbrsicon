@@ -68,6 +68,12 @@ a{color:inherit}
 .menu-panel>a:hover,.menu-panel>a[aria-current="true"]{background:var(--paper);color:var(--ink)}
 .menu-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:10px 2px 2px;border-top:1px solid var(--line)}
 .menu-cta .btn-pill{min-height:42px;padding:0 16px;font-size:.84rem}
+/* the whole menu always fits: two columns where there is room, and the panel scrolls on its own if a screen is still too short */
+.menu-panel{max-height:calc(100svh - 84px);overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:700px){
+  .menu-panel{grid-template-columns:repeat(2,minmax(160px,1fr));column-gap:6px;min-width:380px}
+  .menu-cta{grid-column:1/-1}
+}
 
 /* ---------- hero: big navy type, the SBRS mark in flat colours at right ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
@@ -84,6 +90,15 @@ a{color:inherit}
 .mark.live .pc.held{cursor:grabbing}
 .mark-hint{position:absolute;z-index:1;right:var(--gut);bottom:22px;font-size:.78rem;font-weight:600;color:var(--muted);opacity:0;transition:opacity .4s linear}
 .mark-hint.on{opacity:1}
+/* the four pieces named, each tag pinned beside its piece: --x and --y are the mark's own units (viewBox -35 0 236 236) */
+.mark-tags{--W:min(34vw,520px);position:absolute;inset:0;z-index:1;margin:0;padding:0;list-style:none;pointer-events:none}
+.mtag{position:absolute;left:calc(100% - var(--gut) - var(--W) + (var(--x) + 35) / 236 * var(--W));top:calc(50% - .46 * var(--W) + var(--y) / 236 * var(--W));display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card,#fff);box-shadow:0 6px 18px rgba(11,31,68,.08);font-size:.8rem;font-weight:650;line-height:1;color:var(--ink);white-space:nowrap;transform:translate(10px,-50%)}
+.mtag.l{flex-direction:row-reverse;transform:translate(calc(-100% - 10px),-50%)}
+.mtag i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.js .mtag{opacity:0;transition:opacity .6s linear}
+.js.ready .mtag{opacity:1;transition-delay:1.1s}
+.js.ready .mtag:nth-child(2){transition-delay:1.2s}.js.ready .mtag:nth-child(3){transition-delay:1.3s}.js.ready .mtag:nth-child(4){transition-delay:1.4s}
+@media (max-width:1000px){.mark-tags{display:none}}
 .hero-in{position:relative;z-index:1;width:100%;padding:0 var(--gut);max-width:calc(60vw + var(--gut))}
 @media (max-width:760px){.hero-in{max-width:none}}
 .hero-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:clamp(18px,2.4vw,30px);font-size:.95rem;font-weight:550;color:var(--muted)}
@@ -121,6 +136,20 @@ a{color:inherit}
 .hero.parted .hero-title .line:nth-child(3){translate:-11vw -14px}
 .js.ready .hero.parted .hero-chips,.js.ready .hero.parted .hero-kicker{opacity:0;translate:0 -40px}
 .js.ready .hero.parted .hero-cta{opacity:0;translate:0 -10px}
+
+/* ---------- about SBRS: the society, its eight areas of focus ---------- */
+.about-sbrs{padding:clamp(50px,9vw,130px) 0;border-top:1px solid var(--line)}
+.sbrs-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);padding:0 var(--gut)}
+.sbrs-lede{font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:550;line-height:1.35;letter-spacing:-.015em}
+.sbrs-body{margin-top:18px;max-width:36em;color:var(--muted)}
+.sbrs-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sbrs-areas{counter-reset:a;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,2.6vw,36px);border-top:1px solid var(--line)}
+.sbrs-areas li{counter-increment:a;display:grid;align-content:start;gap:4px;padding:16px 0 16px 36px;border-bottom:1px solid var(--line);position:relative}
+.sbrs-areas li::before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:18px;font-size:.78rem;font-weight:650;color:var(--green)}
+.sbrs-areas b{font-weight:650;line-height:1.25}
+.sbrs-areas span{font-size:.9rem;line-height:1.45;color:var(--muted)}
+@media (max-width:900px){.sbrs-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.sbrs-areas{grid-template-columns:1fr}}
 
 /* ---------- organizers: logo cards that lift, light up under the cursor and name the institution ---------- */
 .orgs{padding:clamp(28px,4vw,56px) var(--gut) clamp(40px,6vw,80px)}
@@ -752,7 +781,7 @@ main{position:relative;z-index:1;background:var(--paper)}
 
 /* ---------- reduced motion: everything in place ---------- */
 @media (prefers-reduced-motion:reduce){
-  .js .hero-title .line>span,.js .hero-chips,.js .hero-kicker,.js .hero-sub,.js .hero-cta,.js .scroll-cue,.js .work-text>*,.js .pc{opacity:1!important;transform:none!important;translate:none!important;transition:none!important}
+  .js .mtag,.js .hero-title .line>span,.js .hero-chips,.js .hero-kicker,.js .hero-sub,.js .hero-cta,.js .scroll-cue,.js .work-text>*,.js .pc{opacity:1!important;transform:none!important;translate:none!important;transition:none!important}
   .js .sec-title .st,.js .sp,.js .spo,.js .spo-table tr>*,.js .spo-table td.yes::before{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;transition:none!important}
   .js .sp picture{clip-path:none!important;transition:none!important}
   .work-media{border-radius:999px}
